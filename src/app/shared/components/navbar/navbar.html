@@ -12,40 +12,6 @@
                px-5 py-3"
       >
 
-        <a
-          href="/"
-          (click)="onBrandClick($event)"
-          class="group flex items-center gap-3"
-          [attr.aria-label]="'nav.brandAria' | t"
-        >
-
-          <img
-            src="/logo-pedrolustosa.webp"
-            width="96"
-            height="96"
-            alt="Pedro Lustosa"
-            class="h-9 w-9
-                   object-contain
-                   transition-transform
-                   duration-200
-                   group-hover:scale-105"
-          />
-
-          <span
-            class="hidden text-sm
-                   font-medium
-                   text-slate-300
-                   transition-colors
-                   duration-200
-                   group-hover:text-white
-                   sm:block"
-          >
-            Pedro Lustosa
-          </span>
-
-        </a>
-
-
         <div
           class="hidden items-center
                  gap-6 lg:flex"
@@ -165,7 +131,7 @@
         </div>
 
 
-        <div class="flex items-center gap-2">
+        <div class="ml-auto flex items-center gap-2">
 
           <button
             type="button"

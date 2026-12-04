@@ -26,7 +26,7 @@ describe('App', () => {
   afterEach(() => link.remove());
 
   it('routes section links through the Router outside the home page', async () => {
-    await router.navigateByUrl('/projects/identityhub');
+    await router.navigateByUrl('/projects/salary360');
     const navigate = spyOn(router, 'navigate').and.resolveTo(true);
 
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
@@ -52,8 +52,8 @@ describe('App', () => {
   });
 
   it('sets the page title per route', async () => {
-    await router.navigateByUrl('/projects/identityhub');
-    expect(document.title).toBe('IdentityHub | Pedro Lustosa');
+    await router.navigateByUrl('/projects/salary360');
+    expect(document.title).toBe('Salary360 | Pedro Lustosa');
 
     await router.navigateByUrl('/');
     expect(document.title).toBe('Pedro Lustosa | Software Engineer');

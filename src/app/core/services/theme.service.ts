@@ -40,7 +40,7 @@ export class ThemeService {
     if (meta) {
       meta.setAttribute(
         'content',
-        theme === 'dark' ? '#080b12' : '#f4f6fa'
+        theme === 'dark' ? '#070707' : '#fafaf7'
       );
     }
   }

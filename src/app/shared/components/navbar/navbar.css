@@ -26,7 +26,7 @@
 
   border-radius: 9999px;
 
-  background: var(--accent);
+  background: var(--green);
 
   transform: translateX(-50%);
 
@@ -42,7 +42,7 @@
 }
 
 .nav-link.active {
-  color: var(--accent-hover);
+  color: var(--green);
 }
 
 .nav-link.active::after {
@@ -68,13 +68,13 @@
 }
 
 .mobile-nav-link:hover {
-  color: var(--accent-hover);
+  color: var(--green);
 
   padding-left: 0.25rem;
 }
 
 .mobile-nav-link.active {
-  color: var(--accent-hover);
+  color: var(--green);
 }
 
 .mobile-nav-link.active::before {
@@ -90,7 +90,7 @@
 
   border-radius: 9999px;
 
-  background: var(--accent);
+  background: var(--green);
 
   transform: translateY(-50%);
 }

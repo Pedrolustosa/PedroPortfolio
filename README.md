@@ -14,7 +14,7 @@ Built as a single-page Angular application with a dedicated route for detailed p
 ## Features
 
 - **Home** — hero, about, skills, projects, experience, journey, education, certifications and contact
-- **Project case studies** — [InventoryOrderManagement](https://github.com/Pedrolustosa/InventoryOrderManagement) (`/projects/inventory-order-management`), [IdentityHub](https://github.com/Pedrolustosa/IdentityHub) (`/projects/identityhub`) and [TimeTrack Lite](https://github.com/Pedrolustosa/TimeTrackLite) (`/projects/timetrack-lite`)
+- **Project case studies** — [Salary360](https://github.com/Pedrolustosa/Salary360) (`/projects/salary360`), [CityReport](https://github.com/Pedrolustosa/CityReport) (`/projects/cityreport`) and [Dockweave](https://github.com/Pedrolustosa/Dockweave) (`/projects/dockweave`)
 - **Carousels** — reusable autoplay + manual carousel on stack, projects, experience (vertical career timeline), education and certifications
 - **Prerendered pages** — every route is rendered to static HTML at build time (`outputMode: "static"`), so crawlers and link previews see the full content
 - **Portuguese / English** — language toggle in the navbar, persisted in `localStorage`, defaults to the browser language

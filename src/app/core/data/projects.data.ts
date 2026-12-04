@@ -3,12 +3,12 @@ import { Project } from '../models/project.model';
 
 export const PROJECTS: Project[] = [
   {
-    title: 'InventoryOrderManagement',
-    slug: 'inventory-order-management',
+    title: 'Salary360',
+    slug: 'salary360',
     category: 'Full Stack',
     description: L(
-      'Sistema full stack de gestão operacional: catálogo, estoque, compras, vendas, financeiro, devoluções, expedição e dashboard com KPIs — com controle de acesso por permissões.',
-      'Full-stack operations management system: catalog, inventory, purchasing, sales, finance, returns, shipping, and a KPI dashboard — with permission-based access control.'
+      'Finanças pessoais em .NET 10 e Angular 22: do salário bruto ao líquido, despesas, reservas, metas, investimentos e financiamento, com dashboard, alertas e perfil financeiro declarado.',
+      'Personal finance on .NET 10 and Angular 22: from gross salary to net, expenses, reserves, goals, investments, and financing, with a dashboard, alerts, and a declared financial profile.'
     ),
     technologies: [
       '.NET 10',
@@ -16,50 +16,50 @@ export const PROJECTS: Project[] = [
       'EF Core 10',
       'Angular 22',
       'Tailwind CSS',
+      'SignalR',
       'Chart.js',
-      'xUnit',
-      'Vitest'
+      'SQLite'
     ],
     featured: true,
-    githubUrl: 'https://github.com/Pedrolustosa/InventoryOrderManagement'
+    githubUrl: 'https://github.com/Pedrolustosa/Salary360'
   },
   {
-    title: 'IdentityHub',
-    slug: 'identityhub',
+    title: 'CityReport',
+    slug: 'cityreport',
     category: 'Full Stack',
     description: L(
-      'Plataforma de Identity and Access Management (IAM) com painel administrativo para criar, editar e atribuir papéis a usuários de forma segura.',
-      'Identity and Access Management (IAM) platform with an admin panel to create, edit, and assign roles to users securely.'
+      'Moradores registram problemas urbanos no mapa e a equipe da cidade acompanha o atendimento. A fundação — conta, permissões, mapas e i18n — já está pronta; o fluxo de ocorrências entra nas próximas etapas.',
+      'Residents pin urban issues on a map and city staff track the response. The foundation — accounts, permissions, maps, and i18n — is already in place; the occurrence flow comes in the next stages.'
     ),
     technologies: [
       '.NET 10',
       'ASP.NET Core',
-      'Entity Framework Core',
-      'Angular 18',
+      'Angular 22',
       'Tailwind CSS',
+      'SQLite',
       'JWT',
-      'SQLite'
+      'OpenStreetMap'
     ],
     featured: true,
-    githubUrl: 'https://github.com/Pedrolustosa/IdentityHub'
+    githubUrl: 'https://github.com/Pedrolustosa/CityReport'
   },
   {
-    title: 'TimeTrack Lite',
-    slug: 'timetrack-lite',
-    category: 'Web App',
+    title: 'Dockweave',
+    slug: 'dockweave',
+    category: 'Full Stack',
     description: L(
-      'Calculadora de jornada de trabalho: a partir dos horários de entrada, almoço e saída, mostra horas trabalhadas, saldo do dia, horário previsto de saída e sugere ajustes para fechar 8 horas.',
-      'Workday calculator: from start, lunch, and end times it shows hours worked, daily balance, and projected end time, and suggests adjustments to hit exactly 8 hours.'
+      'Orquestração de docas e pátio para centros de distribuição. Autenticação, mapas e notificações em tempo real já estão na base; o domínio de agendamento ainda não foi implementado.',
+      'Dock and yard orchestration for distribution centers. Authentication, maps, and real-time notifications are already in the base; the scheduling domain is not implemented yet.'
     ),
     technologies: [
-      'Angular 20',
-      'TypeScript',
+      '.NET 10',
+      'ASP.NET Core',
+      'Angular 22',
       'Tailwind CSS',
-      'Signals',
-      'GitHub Pages'
+      'SignalR',
+      'SQLite'
     ],
     featured: false,
-    githubUrl: 'https://github.com/Pedrolustosa/TimeTrackLite',
-    demoUrl: 'https://pedrolustosa.github.io/TimeTrackLite/'
+    githubUrl: 'https://github.com/Pedrolustosa/Dockweave'
   }
 ];

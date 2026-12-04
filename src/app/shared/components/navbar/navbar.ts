@@ -16,7 +16,6 @@ import { filter } from 'rxjs';
 import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { Icon } from '../../icon/icon';
-import { goHomeTop } from '../../utils/go-home';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
@@ -41,12 +40,6 @@ export class Navbar {
     afterNextRender(() => {
       this.updateActiveSection();
     });
-  }
-
-  protected onBrandClick(event: Event): void {
-    event.preventDefault();
-    this.closeMenu();
-    goHomeTop(this.router);
   }
 
   private scrollFrame?: number;

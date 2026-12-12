@@ -1,97 +1,78 @@
+<div align="center">
+
+<img src="public/logo-pedrolustosa.webp" alt="Pedro Lustosa logo" width="96" />
+
 # Pedro Lustosa — Portfolio
 
-Personal portfolio of Pedro Lustosa, a Software Engineer specialized in full stack development, software architecture, cloud, generative AI integrations and scalable applications.
+Personal portfolio of a Software Engineer focused on full stack development, software architecture, cloud and generative AI integrations.
 
-Built as a single-page Angular application with a dedicated route for detailed project case studies.
+[![Live site](https://img.shields.io/badge/Live-pedrolustosa.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://pedrolustosa.vercel.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/Pedrolustosa/pedro-portfolio/ci.yml?branch=master&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Pedrolustosa/pedro-portfolio/actions/workflows/ci.yml)
 
-## Tech Stack
+![Angular](https://img.shields.io/badge/Angular_20-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-- [Angular 20](https://angular.dev) (standalone components, signals, zoneless change detection)
-- [Tailwind CSS 4](https://tailwindcss.com)
-- TypeScript
-- RxJS
+![ESLint](https://img.shields.io/badge/ESLint-4B3263?style=for-the-badge&logo=eslint&logoColor=white)
+![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black)
+![Jasmine](https://img.shields.io/badge/Jasmine-8A4182?style=for-the-badge&logo=jasmine&logoColor=white)
+![Karma](https://img.shields.io/badge/Karma-56C5A0?style=for-the-badge&logo=karma&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2671E5?style=for-the-badge&logo=githubactions&logoColor=white)
+
+</div>
+
+## Overview
+
+A single-page Angular application with a dedicated, prerendered page for each project case study. Every route is rendered to static HTML at build time, so search engines and link previews get the full content, and the app hydrates on the client.
 
 ## Features
 
-- **Home** — hero, about, skills, projects, experience, journey, education, certifications and contact
-- **Project case study** — [IdentityHub](https://github.com/Pedrolustosa/IdentityHub) (`/projects/identityhub`)
-- **Carousels** — reusable autoplay + manual carousel on stack, projects, experience (vertical career timeline), education and certifications
-- **Prerendered pages** — every route is rendered to static HTML at build time (`outputMode: "static"`), so crawlers and link previews see the full content
-- **Portuguese / English** — language toggle in the navbar, persisted in `localStorage`, defaults to the browser language
-- **Light / dark theme** — toggle in the navbar, preference persisted in `localStorage`, respects system preference on first visit
-- **Certifications** — Microsoft certifications with certificate images and credential IDs
-- **Hero focus** — primary stack highlighted with icons: C#, .NET, Angular, React, Python
-- Scroll-reveal animations, active-section navigation and responsive navbar/footer
-- Accessibility: skip link, `aria-current`, focus-visible styles, `prefers-reduced-motion`
+- **Sections** — hero, about, skills, projects, experience, journey, education, certifications and contact
+- **Project case study** — [IdentityHub](https://github.com/Pedrolustosa/IdentityHub) at `/projects/identityhub`, with problem, solution, architecture and technical decisions
+- **Static prerendering** — `outputMode: "static"` with client hydration and event replay
+- **Portuguese / English** — language toggle persisted in `localStorage`, defaulting to the browser language
+- **Light / dark theme** — persisted preference, following the system setting on the first visit
+- **SEO** — per-route title, description, Open Graph, Twitter card and canonical URL, plus a generated sitemap
+- **Carousels** — reusable autoplay and manual carousel, paused on interaction and when the tab is hidden
+- **Accessibility** — skip link, `aria-current`, visible focus, `inert` off-screen slides and `prefers-reduced-motion` support
+- **Security headers** — CSP `frame-ancestors`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` on Vercel
 
-## Project Structure
+## Tech stack
 
-```
-src/app/
-  core/
-    data/        # static content (experience, education, certifications, projects, …)
-    models/      # TypeScript interfaces
-    i18n/        # PT/EN translations and localized-string helpers
-    services/    # theme and language services
-    site.ts      # site URL and page titles
-  features/
-    home/        # home page sections (hero, about, skills, projects, …)
-    projects/    # case study page (/projects/:slug)
-  shared/
-    components/  # navbar, footer, carousel
-    directives/  # scroll-reveal directive
-    icon/        # inline SVG icon component
+| Area      | Tools                                                                  |
+| --------- | ---------------------------------------------------------------------- |
+| Framework | Angular 20 — standalone components, signals, zoneless change detection |
+| Styling   | Tailwind CSS 4                                                         |
+| Language  | TypeScript 5.9 with `strict` and `noUncheckedIndexedAccess`            |
+| Quality   | angular-eslint, Prettier, Karma + Jasmine                              |
+| Delivery  | GitHub Actions, Vercel, Vercel Analytics and Speed Insights            |
 
-public/
-  certifications/   # certificate images used in the certifications carousel
-```
+## Getting started
 
-## Support
-
-If this portfolio or the open-source work around it is useful to you, you can support it here:
-
-- [buymeacoffee.com/pedrolustosa](https://buymeacoffee.com/pedrolustosa)
-
-<p align="left">
-  <a href="https://buymeacoffee.com/pedrolustosa">
-    <img
-      src="public/buy-me-a-coffee-qr.png"
-      alt="Buy me a coffee QR code"
-      width="180"
-    />
-  </a>
-</p>
-
-## Content notes
-
-- Projects are defined in `src/app/core/data/projects.data.ts` and case studies in `project-cases.data.ts` (same `slug`).
-- Certification metadata and image paths live in `src/app/core/data/certifications.data.ts`.
-- Resume download follows the active language: `public/Curriculo_Pedro_Lustosa.pdf` (PT) and `public/Resume_Pedro_Lustosa.pdf` (EN), configured as `RESUME_URL` in `contact.data.ts`.
-- New project case studies are prerendered automatically from `PROJECT_CASES`, and `npm run build` regenerates `public/sitemap.xml` from the same slugs (`scripts/generate-sitemap.mjs`).
-- Production URL (canonical, Open Graph) is `https://pedrolustosa.vercel.app`, set in `src/index.html`, `src/app/core/site.ts` and `public/robots.txt` (the sitemap is generated).
-- Buy Me a Coffee link and QR live in the footer (`public/buy-me-a-coffee-qr.png`).
-
-## Development server
+Requires Node.js 20.19+ (CI uses Node 24).
 
 ```bash
+git clone https://github.com/Pedrolustosa/pedro-portfolio.git
+cd pedro-portfolio
+npm ci
 npm start
 ```
 
-Open `http://localhost:4200/`. The app reloads on source changes.
+Open `http://localhost:4200/`.
 
-## Building
+## Scripts
 
-```bash
-npm run build
-```
-
-Artifacts are written to `dist/`.
-
-## Running unit tests
-
-```bash
-npm test
-```
+| Command                | Description                                                          |
+| ---------------------- | -------------------------------------------------------------------- |
+| `npm start`            | Development server with live reload                                  |
+| `npm run build`        | Regenerates the sitemap and builds the prerendered site into `dist/` |
+| `npm test`             | Unit tests in watch mode                                             |
+| `npm run test:ci`      | Unit tests once, in a headless browser                               |
+| `npm run lint`         | angular-eslint for TypeScript, templates and accessibility rules     |
+| `npm run format`       | Formats the project with Prettier                                    |
+| `npm run format:check` | Checks formatting without writing                                    |
 
 Karma needs a Chromium browser. Without Chrome installed, point it at Edge:
 
@@ -99,19 +80,60 @@ Karma needs a Chromium browser. Without Chrome installed, point it at Edge:
 CHROME_BIN="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run test:ci
 ```
 
-`npm run test:ci` runs the suite once in headless mode (used by CI).
+## Project structure
 
-## Linting and formatting
-
-```bash
-npm run lint           # angular-eslint (TypeScript + templates + accessibility rules)
-npm run format:check   # Prettier check (not enforced in CI yet)
 ```
+src/app/
+  core/
+    browser/      # storage, clock, animation frame and motion helpers
+    data/         # site content: projects, experience, education, certifications, …
+    i18n/         # PT/EN translations and localized strings
+    layout/       # header offset
+    models/       # domain types
+    navigation/   # home and hash-link navigation
+    seo/          # page metadata service
+    services/     # theme and language
+    site.ts       # site origin and page titles
+  features/
+    home/         # home page sections
+    projects/     # case study page and route guard
+  shared/
+    components/   # navbar, footer, carousel, back to top
+    directives/   # scroll reveal and home link
+    icon/         # inline SVG icons
+    pipes/        # translate and localize pipes
+
+public/           # icons, images, resumes, robots.txt and sitemap.xml
+scripts/          # sitemap generator
+```
+
+## Editing content
+
+- **Projects** — `src/app/core/data/projects.data.ts`. Each entry has a `slug`, and its case study page is prerendered and added to the sitemap automatically.
+- **Certifications** — `src/app/core/data/certifications.data.ts`, with images in `public/certifications/`.
+- **Resume** — `public/Curriculo_Pedro_Lustosa.pdf` (PT) and `public/Resume_Pedro_Lustosa.pdf` (EN), chosen by the active language.
+- **Site URL** — `SITE_ORIGIN` in `src/app/core/site.ts`, also used by the sitemap generator. Keep `src/index.html` and `public/robots.txt` in sync.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs `npm ci`, `lint`, `test:ci` and `build` on every pull request and on pushes to `master`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `format:check`, `lint`, `test:ci` and `build` on every pull request and on pushes to `master`.
 
-## Additional Resources
+## Contact
 
-For more information on the Angular CLI, see the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli).
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pedrolustosadev/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pedrolustosa)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white)](https://pedrolustosa.vercel.app)
+
+## Support
+
+If this project is useful to you, you can support it:
+
+<a href="https://buymeacoffee.com/pedrolustosa">
+  <img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy me a coffee" />
+</a>
+
+<br /><br />
+
+<a href="https://buymeacoffee.com/pedrolustosa">
+  <img src="public/buy-me-a-coffee-qr.png" alt="Buy me a coffee QR code" width="160" />
+</a>

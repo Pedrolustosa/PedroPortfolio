@@ -14,12 +14,12 @@ Built as a single-page Angular application with a dedicated route for detailed p
 ## Features
 
 - **Home** — hero, about, skills, projects, experience, journey, education, certifications and contact
-- **Project case studies** — [Salary360](https://github.com/Pedrolustosa/Salary360) (`/projects/salary360`), [CityReport](https://github.com/Pedrolustosa/CityReport) (`/projects/cityreport`) and [Dockweave](https://github.com/Pedrolustosa/Dockweave) (`/projects/dockweave`)
+- **Project case study** — [IdentityHub](https://github.com/Pedrolustosa/IdentityHub) (`/projects/identityhub`)
 - **Carousels** — reusable autoplay + manual carousel on stack, projects, experience (vertical career timeline), education and certifications
 - **Prerendered pages** — every route is rendered to static HTML at build time (`outputMode: "static"`), so crawlers and link previews see the full content
 - **Portuguese / English** — language toggle in the navbar, persisted in `localStorage`, defaults to the browser language
 - **Light / dark theme** — toggle in the navbar, preference persisted in `localStorage`, respects system preference on first visit
-- **Certifications** — filterable cards with certificate images when available
+- **Certifications** — Microsoft certifications with certificate images and credential IDs
 - **Hero focus** — primary stack highlighted with icons: C#, .NET, Angular, React, Python
 - Scroll-reveal animations, active-section navigation and responsive navbar/footer
 - Accessibility: skip link, `aria-current`, focus-visible styles, `prefers-reduced-motion`
@@ -33,9 +33,10 @@ src/app/
     models/      # TypeScript interfaces
     i18n/        # PT/EN translations and localized-string helpers
     services/    # theme and language services
+    site.ts      # site URL and page titles
   features/
-    home/        # home page sections (hero, about, skills, …)
-    projects/    # project list + case study page
+    home/        # home page sections (hero, about, skills, projects, …)
+    projects/    # case study page (/projects/:slug)
   shared/
     components/  # navbar, footer, carousel
     directives/  # scroll-reveal directive
@@ -66,8 +67,8 @@ If this portfolio or the open-source work around it is useful to you, you can su
 - Projects are defined in `src/app/core/data/projects.data.ts` and case studies in `project-cases.data.ts` (same `slug`).
 - Certification metadata and image paths live in `src/app/core/data/certifications.data.ts`.
 - Resume download follows the active language: `public/Curriculo_Pedro_Lustosa.pdf` (PT) and `public/Resume_Pedro_Lustosa.pdf` (EN), configured as `RESUME_URL` in `contact.data.ts`.
-- New project case studies must also be listed in `public/sitemap.xml`; they are prerendered automatically from `PROJECT_CASES`.
-- Production URL (canonical, Open Graph) is `https://pedro-portfolio-blue.vercel.app`, set in `src/index.html`, `src/app/app.ts` and `public/`.
+- New project case studies are prerendered automatically from `PROJECT_CASES`, and `npm run build` regenerates `public/sitemap.xml` from the same slugs (`scripts/generate-sitemap.mjs`).
+- Production URL (canonical, Open Graph) is `https://pedrolustosa.vercel.app`, set in `src/index.html`, `src/app/core/site.ts` and `public/robots.txt` (the sitemap is generated).
 - Buy Me a Coffee link and QR live in the footer (`public/buy-me-a-coffee-qr.png`).
 
 ## Development server
@@ -95,8 +96,21 @@ npm test
 Karma needs a Chromium browser. Without Chrome installed, point it at Edge:
 
 ```bash
-CHROME_BIN="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm test -- --watch=false --browsers=ChromeHeadless
+CHROME_BIN="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run test:ci
 ```
+
+`npm run test:ci` runs the suite once in headless mode (used by CI).
+
+## Linting and formatting
+
+```bash
+npm run lint           # angular-eslint (TypeScript + templates + accessibility rules)
+npm run format:check   # Prettier check (not enforced in CI yet)
+```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs `npm ci`, `lint`, `test:ci` and `build` on every pull request and on pushes to `master`.
 
 ## Additional Resources
 

@@ -1,14 +1,14 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { L } from '../i18n/locale';
+import { localized } from '@core/i18n/locale';
 import { LanguageService } from './language.service';
 
 describe('LanguageService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection()]
+      providers: [provideZonelessChangeDetection()],
     });
   });
 
@@ -18,6 +18,7 @@ describe('LanguageService', () => {
     localStorage.setItem('pedro-portfolio-locale', 'en');
 
     const service = TestBed.inject(LanguageService);
+    service.applyStoredLocale();
 
     expect(service.locale()).toBe('en');
     expect(document.documentElement.lang).toBe('en');
@@ -43,12 +44,12 @@ describe('LanguageService', () => {
     localStorage.setItem('pedro-portfolio-locale', 'pt');
     const service = TestBed.inject(LanguageService);
 
-    expect(service.t('nav.home')).toBe('Início');
-    expect(service.localize(L('Olá', 'Hello'))).toBe('Olá');
+    expect(service.translate('nav.home')).toBe('Início');
+    expect(service.localize(localized('Olá', 'Hello'))).toBe('Olá');
 
     service.setLocale('en');
 
-    expect(service.t('nav.home')).toBe('Home');
-    expect(service.localize(L('Olá', 'Hello'))).toBe('Hello');
+    expect(service.translate('nav.home')).toBe('Home');
+    expect(service.localize(localized('Olá', 'Hello'))).toBe('Hello');
   });
 });

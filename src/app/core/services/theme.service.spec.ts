@@ -7,7 +7,7 @@ describe('ThemeService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection()]
+      providers: [provideZonelessChangeDetection()],
     });
   });
 
@@ -17,6 +17,7 @@ describe('ThemeService', () => {
     localStorage.setItem('pedro-portfolio-theme', 'light');
 
     const service = TestBed.inject(ThemeService);
+    service.applyStoredTheme();
 
     expect(service.theme()).toBe('light');
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');

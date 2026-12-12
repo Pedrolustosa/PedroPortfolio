@@ -1,44 +1,39 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
+import { throttleToAnimationFrame } from '@core/browser/animation-frame-throttle';
+import { HomeNavigation } from '@core/navigation/home-navigation';
 import { Icon } from '../../icon/icon';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
-/** Scroll distance (px) after which the button appears. */
-const SHOW_AFTER_PX = 600;
+const VISIBLE_AFTER_SCROLL_PX = 600;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-back-to-top',
   imports: [Icon, TranslatePipe],
   templateUrl: './back-to-top.html',
-  styleUrl: './back-to-top.css'
+  styleUrl: './back-to-top.css',
+  host: {
+    '(window:scroll)': 'updateVisibilityOnScroll()',
+  },
 })
 export class BackToTop {
   protected readonly isVisible = signal(false);
 
   private readonly document = inject(DOCUMENT);
-  private scrollFrame?: number;
+  private readonly homeNavigation = inject(HomeNavigation);
 
-  @HostListener('window:scroll')
-  protected onWindowScroll(): void {
-    if (this.scrollFrame !== undefined) {
-      return;
-    }
-
-    this.scrollFrame = requestAnimationFrame(() => {
-      this.scrollFrame = undefined;
-      this.isVisible.set(window.scrollY > SHOW_AFTER_PX);
-    });
-  }
+  protected readonly updateVisibilityOnScroll = throttleToAnimationFrame(() =>
+    this.isVisible.set((this.document.defaultView?.scrollY ?? 0) > VISIBLE_AFTER_SCROLL_PX),
+  );
 
   protected scrollToTop(): void {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.homeNavigation.scrollToTop();
+    this.returnFocusToPageStart();
+  }
 
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-
-    // The button hides itself, so hand keyboard focus back to the page start.
-    this.document
-      .getElementById('main-content')
-      ?.focus({ preventScroll: true });
+  private returnFocusToPageStart(): void {
+    this.document.getElementById('main-content')?.focus({ preventScroll: true });
   }
 }

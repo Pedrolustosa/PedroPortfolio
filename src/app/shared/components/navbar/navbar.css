@@ -9,12 +9,11 @@
 
   font-size: 0.875rem;
 
-  transition:
-    color 200ms ease;
+  transition: color 200ms ease;
 }
 
 .nav-link::after {
-  content: "";
+  content: '';
 
   position: absolute;
 
@@ -78,7 +77,7 @@
 }
 
 .mobile-nav-link.active::before {
-  content: "";
+  content: '';
 
   position: absolute;
 

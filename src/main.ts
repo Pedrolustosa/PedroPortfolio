@@ -7,5 +7,4 @@ import { injectSpeedInsights } from '@vercel/speed-insights';
 inject();
 injectSpeedInsights();
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(App, appConfig).catch((err) => console.error(err));

@@ -1,14 +1,20 @@
 export type Locale = 'pt' | 'en';
 
-export type LocalizedString = {
+export const LOCALES: readonly Locale[] = ['pt', 'en'];
+
+export interface LocalizedString {
   pt: string;
   en: string;
-};
-
-export function pick(value: LocalizedString, locale: Locale): string {
-  return value[locale];
 }
 
-export function L(pt: string, en: string): LocalizedString {
+export function localized(pt: string, en: string): LocalizedString {
   return { pt, en };
+}
+
+export function sameInEveryLocale(text: string): LocalizedString {
+  return { pt: text, en: text };
+}
+
+export function resolveLocale(value: LocalizedString, locale: Locale): string {
+  return value[locale];
 }

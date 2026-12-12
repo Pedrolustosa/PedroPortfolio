@@ -4,29 +4,25 @@
   role="region"
   [attr.aria-label]="resolvedAriaLabel()"
   [attr.aria-roledescription]="'carousel'"
-  (mouseenter)="pause()"
-  (mouseleave)="resume()"
-  (focusin)="pause()"
-  (focusout)="resume()"
+  (mouseenter)="pauseForInteraction()"
+  (mouseleave)="resumeAfterInteraction()"
+  (focusin)="pauseForInteraction()"
+  (focusout)="resumeAfterInteraction()"
 >
   <div class="carousel__shell">
     @if (showControls()) {
       <button
         type="button"
         class="carousel__nav carousel__nav--prev"
-        [attr.aria-label]="prevLabel()"
-        (click)="prev()"
+        [attr.aria-label]="previousLabel()"
+        (click)="previous()"
       >
         <app-icon [name]="isVertical() ? 'chevron-up' : 'chevron-left'" />
       </button>
     }
 
     <div #viewport class="carousel__viewport">
-      <div
-        class="carousel__track"
-        [style.transform]="trackTransform()"
-        [style.gap.px]="gapPx()"
-      >
+      <div class="carousel__track" [style.transform]="trackTransform()" [style.gap.px]="gapPx()">
         <ng-content />
       </div>
     </div>
@@ -44,15 +40,26 @@
   </div>
 
   @if (showControls()) {
-    <div class="carousel__dots" role="tablist" [attr.aria-label]="'carousel.nav' | t">
+    <div class="carousel__dots" role="group" [attr.aria-label]="'carousel.nav' | t">
+      @if (canAutoplay()) {
+        <button
+          type="button"
+          class="carousel__toggle"
+          [attr.aria-label]="autoplayToggleLabel()"
+          [attr.title]="autoplayToggleLabel()"
+          (click)="toggleAutoplay()"
+        >
+          <app-icon [name]="isStoppedByUser() ? 'play' : 'pause'" />
+        </button>
+      }
+
       @for (dot of dots(); track dot) {
         <button
           type="button"
           class="carousel__dot"
-          role="tab"
           [class.is-active]="activeIndex() === dot"
           [attr.aria-label]="('carousel.goTo' | t) + ' ' + (dot + 1)"
-          [attr.aria-selected]="activeIndex() === dot"
+          [attr.aria-current]="activeIndex() === dot ? 'true' : null"
           (click)="goTo(dot)"
         ></button>
       }

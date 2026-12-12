@@ -1,31 +1,19 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { RESUME_URL } from '../../../core/data/contact.data';
-import { Icon } from '../../../shared/icon/icon';
-import {
-  LocalizePipe,
-  TranslatePipe
-} from '../../../shared/pipes/translate.pipe';
-
-interface HeroTechnology {
-  label: string;
-  icon: string;
-}
+import { RESUME_FILE_NAME, RESUME_URL } from '@core/data/contact.data';
+import { HERO_TECHNOLOGIES } from '@core/data/hero.data';
+import { Icon } from '@shared/icon/icon';
+import { LocalizePipe, TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero',
   imports: [Icon, TranslatePipe, LocalizePipe],
   templateUrl: './hero.html',
-  styleUrl: './hero.css'
+  styleUrl: './hero.css',
 })
-export class Hero {
+export class HeroSection {
   protected readonly resumeUrl = RESUME_URL;
-
-  protected readonly technologies: HeroTechnology[] = [
-    { label: 'C#', icon: 'csharp' },
-    { label: '.NET', icon: 'dotnet' },
-    { label: 'Angular', icon: 'angular' },
-    { label: 'React', icon: 'react' },
-    { label: 'Python', icon: 'python' }
-  ];
+  protected readonly resumeFileName = RESUME_FILE_NAME;
+  protected readonly technologies = HERO_TECHNOLOGIES;
 }

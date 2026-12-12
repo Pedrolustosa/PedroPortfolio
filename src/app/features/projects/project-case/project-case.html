@@ -1,0 +1,201 @@
+@if (project(); as project) {
+  @let caseStudy = project.caseStudy;
+
+  <article class="min-h-screen bg-[#080b12] pt-32 pb-24">
+    <section>
+      <div class="container">
+        <a
+          routerLink="/"
+          fragment="projects"
+          class="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors duration-200 hover:text-blue-300"
+        >
+          <span aria-hidden="true"> ← </span>
+
+          {{ 'projects.back' | t }}
+        </a>
+
+        <div class="mt-16 max-w-4xl">
+          <p class="text-xs font-medium uppercase tracking-[0.3em] text-blue-400/70">
+            {{ project.category }}
+          </p>
+
+          <h1 class="mt-5 text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-8xl">
+            {{ project.title }}
+          </h1>
+
+          <p class="mt-8 max-w-3xl text-lg leading-relaxed text-slate-400 sm:text-xl">
+            {{ caseStudy.summary | localize }}
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-2">
+            @for (technology of caseStudy.technologies; track technology) {
+              <span
+                class="rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-300"
+              >
+                {{ technology }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-24 border-t border-slate-900 pt-24">
+      <div class="container">
+        <div class="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-blue-400/70">
+              {{ 'projects.overviewEyebrow' | t }}
+            </p>
+
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white">
+              {{ 'projects.overview' | t }}
+            </h2>
+          </div>
+
+          <p class="max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            {{ caseStudy.description | localize }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-24 border-t border-slate-900 pt-24">
+      <div class="container">
+        <div class="grid gap-4 md:grid-cols-2">
+          <article class="surface-card p-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-blue-400/70">
+              {{ 'projects.problemEyebrow' | t }}
+            </span>
+
+            <h2 class="mt-6 text-2xl font-semibold text-white">
+              {{ 'projects.problemTitle' | t }}
+            </h2>
+
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              {{ caseStudy.problem | localize }}
+            </p>
+          </article>
+
+          <article class="surface-card p-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-blue-400/70">
+              {{ 'projects.solutionEyebrow' | t }}
+            </span>
+
+            <h2 class="mt-6 text-2xl font-semibold text-white">
+              {{ 'projects.solutionTitle' | t }}
+            </h2>
+
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              {{ caseStudy.solution | localize }}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-24 border-t border-slate-900 pt-24">
+      <div class="container">
+        <div class="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-blue-400/70">
+              {{ 'projects.architectureEyebrow' | t }}
+            </p>
+
+            <h2 class="mt-4 text-3xl font-semibold text-white">
+              {{ 'projects.architectureTitle' | t }}
+            </h2>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            @for (item of caseStudy.architecture; track item.pt) {
+              <div
+                class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/30 hover:bg-blue-500/5"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-400/20 bg-blue-500/10 text-xs text-blue-300"
+                  >
+                    ✓
+                  </span>
+
+                  <span class="text-sm font-medium text-slate-300">
+                    {{ item | localize }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-24 border-t border-slate-900 pt-24">
+      <div class="container">
+        <p class="text-xs font-medium uppercase tracking-[0.3em] text-blue-400/70">
+          {{ 'projects.decisionsEyebrow' | t }}
+        </p>
+
+        <h2 class="mt-4 text-3xl font-semibold text-white">
+          {{ 'projects.decisionsTitle' | t }}
+        </h2>
+
+        <div class="mt-12 space-y-3">
+          @for (decision of caseStudy.decisions; track decision.title.pt) {
+            <article class="surface-card p-6">
+              <h3 class="text-base font-semibold text-white">
+                {{ decision.title | localize }}
+              </h3>
+
+              <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
+                {{ decision.description | localize }}
+              </p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-24 border-t border-slate-900 pt-24">
+      <div class="container">
+        <div
+          class="surface-card flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-blue-400/70">
+              {{ 'projects.statusEyebrow' | t }}
+            </span>
+
+            <p class="mt-2 text-lg font-semibold text-white">
+              {{ caseStudy.status | localize }}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            @if (project.githubUrl) {
+              <a
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                {{ 'projects.viewGithub' | t }}
+              </a>
+            }
+
+            @if (project.demoUrl) {
+              <a
+                [href]="project.demoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                {{ 'projects.demo' | t }}
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+}

@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pedro-portfolio-blue.vercel.app/</loc>
+    <loc>https://pedrolustosa.vercel.app/</loc>
   </url>
   <url>
-    <loc>https://pedro-portfolio-blue.vercel.app/projects/salary360</loc>
-  </url>
-  <url>
-    <loc>https://pedro-portfolio-blue.vercel.app/projects/cityreport</loc>
-  </url>
-  <url>
-    <loc>https://pedro-portfolio-blue.vercel.app/projects/dockweave</loc>
+    <loc>https://pedrolustosa.vercel.app/projects/identityhub</loc>
   </url>
 </urlset>

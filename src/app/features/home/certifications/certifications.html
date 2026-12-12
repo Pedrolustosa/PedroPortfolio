@@ -1,188 +1,76 @@
-<section
-  id="certifications"
-  appScrollReveal
-  class="border-t border-zinc-900 py-24 sm:py-32"
->
+<section id="certifications" appScrollReveal class="border-t border-zinc-900 py-24 sm:py-32">
   <div class="container">
-
-    <div
-      class="flex flex-col
-             justify-between gap-8
-             md:flex-row md:items-end"
-    >
-
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
       <div>
-
-        <p
-          class="text-xs font-medium uppercase
-                 tracking-[0.3em] text-zinc-400"
-        >
+        <p class="text-xs font-medium uppercase tracking-[0.3em] text-zinc-400">
           {{ 'certs.eyebrow' | t }}
         </p>
 
-        <h2
-          class="mt-4 text-3xl font-semibold
-                 tracking-tight text-white
-                 sm:text-4xl"
-        >
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
           {{ 'certs.titleLead' | t }}
           <span class="text-zinc-400">
             {{ 'certs.titleAccent' | t }}
           </span>
         </h2>
-
       </div>
 
-      <p
-        class="max-w-md text-sm
-               leading-relaxed
-               text-zinc-500"
-      >
+      <p class="max-w-md text-sm leading-relaxed text-muted">
         {{ 'certs.intro' | t }}
       </p>
-
     </div>
 
-
-    <div
-      class="mt-12 flex flex-wrap gap-2"
-    >
-
-      @for (
-        category of categories;
-        track category
-      ) {
-
-        <button
-          type="button"
-          (click)="selectCategory(category)"
-          class="rounded-full
-                 border px-4 py-2
-                 text-xs font-medium
-                 transition-all"
-          [class.border-white]="selectedCategory() === category"
-          [class.bg-white]="selectedCategory() === category"
-          [class.text-black]="selectedCategory() === category"
-          [class.border-zinc-800]="selectedCategory() !== category"
-          [class.bg-zinc-950]="selectedCategory() !== category"
-          [class.text-zinc-500]="selectedCategory() !== category"
-          [class.hover:border-zinc-600]="selectedCategory() !== category"
-          [class.hover:text-white]="selectedCategory() !== category"
-        >
-          {{ category === 'all' ? ('certs.filterAll' | t) : category }}
-        </button>
-
-      }
-
-    </div>
-
-
-    <div class="mt-10">
-      @if (filteredCertifications().length > 0) {
-        @for (_ of [carouselKey()]; track _) {
-          <app-carousel
-            [ariaLabel]="'certs.aria' | t"
-            [perView]="[1, 2, 3]"
-            [intervalMs]="7500"
-            [durationMs]="950"
-            [gapPx]="14"
+    <div class="mt-12">
+      <app-carousel
+        [ariaLabel]="'certs.aria' | t"
+        [slidesPerView]="{ mobile: 1, tablet: 2, desktop: 3 }"
+        [intervalMs]="7500"
+        [durationMs]="950"
+        [gapPx]="14"
+      >
+        @for (certification of certifications; track certification) {
+          <article
+            appCarouselSlide
+            class="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 transition hover:border-zinc-700 hover:bg-zinc-900/60"
           >
-            @for (
-              certification of filteredCertifications();
-              track certification.credentialId || $index
-            ) {
-              <article
-                appCarouselSlide
-                class="group flex h-full flex-col
-                       overflow-hidden rounded-xl
-                       border border-zinc-800
-                       bg-zinc-950
-                       transition
-                       hover:border-zinc-700
-                       hover:bg-zinc-900/60"
+            <a
+              [href]="certification.image"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="relative block aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-zinc-800 bg-zinc-900"
+              [attr.aria-label]="('certs.openAria' | t) + ' ' + (certification.title | localize)"
+            >
+              <img
+                [src]="certification.image"
+                [alt]="certification.title | localize"
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </a>
+
+            <div class="flex flex-1 flex-col p-3.5 sm:p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="truncate text-[10px] uppercase tracking-wider text-muted">
+                  {{ certification.issuer }}
+                </span>
+
+                <span class="shrink-0 font-mono text-[10px] text-muted">
+                  {{ certification.date | localize }}
+                </span>
+              </div>
+
+              <h3
+                class="mt-2 line-clamp-2 text-xs font-semibold leading-snug text-white sm:text-sm"
               >
+                {{ certification.title | localize }}
+              </h3>
 
-                @if (certification.image) {
-                  <a
-                    [href]="certification.image"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="relative block aspect-[16/10]
-                           w-full shrink-0 overflow-hidden
-                           border-b border-zinc-800
-                           bg-zinc-900"
-                    [attr.aria-label]="('certs.openAria' | t) + ' ' + (certification.title | localize)"
-                  >
-                    <img
-                      [src]="certification.image"
-                      [alt]="certification.title | localize"
-                      loading="lazy"
-                      class="absolute inset-0 h-full w-full
-                             object-cover object-top
-                             transition-transform duration-700
-                             group-hover:scale-[1.03]"
-                    />
-                  </a>
-                } @else {
-                  <div
-                    class="flex aspect-[16/10] w-full shrink-0
-                           items-center justify-center
-                           border-b border-zinc-800
-                           bg-zinc-900"
-                  >
-                    <span
-                      class="flex h-9 w-9 items-center
-                             justify-center rounded-lg
-                             border border-zinc-800
-                             text-sm font-semibold text-zinc-500"
-                    >
-                      ✓
-                    </span>
-                  </div>
-                }
-
-                <div class="flex flex-1 flex-col p-3.5 sm:p-4">
-
-                  <div class="flex items-center justify-between gap-2">
-                    <span
-                      class="truncate text-[10px] uppercase
-                             tracking-wider text-zinc-600"
-                    >
-                      {{ certification.category }}
-                    </span>
-
-                    @if (certification.date) {
-                      <span class="shrink-0 font-mono text-[10px] text-zinc-600">
-                        {{ certification.date | localize }}
-                      </span>
-                    }
-                  </div>
-
-                  <h3
-                    class="mt-2 line-clamp-2 text-xs font-semibold
-                           leading-snug text-white sm:text-sm"
-                  >
-                    {{ certification.title | localize }}
-                  </h3>
-
-                  <p class="mt-2 text-[11px] text-zinc-400">
-                    {{ certification.issuer }}
-                  </p>
-
-                  @if (certification.credentialId) {
-                    <p class="mt-auto pt-2 font-mono text-[10px] text-zinc-600">
-                      ID {{ certification.credentialId }}
-                    </p>
-                  }
-
-                </div>
-
-              </article>
-            }
-          </app-carousel>
+              <p class="mt-auto pt-2 font-mono text-[10px] text-muted">
+                ID {{ certification.credentialId }}
+              </p>
+            </div>
+          </article>
         }
-      }
+      </app-carousel>
     </div>
-
   </div>
 </section>

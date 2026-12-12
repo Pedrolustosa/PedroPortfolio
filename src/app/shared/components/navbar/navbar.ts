@@ -1,142 +1,111 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
-  HostListener,
+  PLATFORM_ID,
   afterNextRender,
   inject,
-  signal
+  signal,
 } from '@angular/core';
-
-import {
-  NavigationEnd,
-  Router
-} from '@angular/router';
-
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { ThemeService } from '../../../core/services/theme.service';
-import { LanguageService } from '../../../core/services/language.service';
+import { throttleToAnimationFrame } from '@core/browser/animation-frame-throttle';
+import { TranslationKey } from '@core/i18n/translations';
+import { HOME_PATH, pathOf } from '@core/navigation/url-path';
+import { LanguageService } from '@core/services/language.service';
+import { ThemeService } from '@core/services/theme.service';
+import { HomeLinkDirective } from '../../directives/home-link.directive';
 import { Icon } from '../../icon/icon';
-import { goHomeTop } from '../../utils/go-home';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
+interface NavItem {
+  sectionId: string;
+  label: TranslationKey;
+}
+
+const ACTIVE_SECTION_THRESHOLD_PX = 140;
+
+const FIRST_SECTION_ID = 'home';
+
+const PROJECTS_SECTION_ID = 'projects';
+
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-navbar',
-  imports: [Icon, TranslatePipe],
+  imports: [Icon, TranslatePipe, HomeLinkDirective],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
+  styleUrl: './navbar.css',
+  host: {
+    '(window:scroll)': 'updateActiveSectionOnScroll()',
+  },
 })
 export class Navbar {
+  protected readonly navItems: readonly NavItem[] = [
+    { sectionId: 'home', label: 'nav.home' },
+    { sectionId: 'about', label: 'nav.about' },
+    { sectionId: 'skills', label: 'nav.skills' },
+    { sectionId: 'projects', label: 'nav.projects' },
+    { sectionId: 'experience', label: 'nav.experience' },
+    { sectionId: 'journey', label: 'nav.journey' },
+    { sectionId: 'education', label: 'nav.education' },
+    { sectionId: 'certifications', label: 'nav.certifications' },
+  ];
+
   protected readonly isMenuOpen = signal(false);
-
-  protected readonly activeSection = signal('home');
-
-  private readonly router = inject(Router);
+  protected readonly activeSection = signal(FIRST_SECTION_ID);
 
   protected readonly themeService = inject(ThemeService);
   protected readonly language = inject(LanguageService);
 
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  protected readonly updateActiveSectionOnScroll = throttleToAnimationFrame(() =>
+    this.updateActiveSection(),
+  );
+
   constructor() {
-    this.setupRouterListener();
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe((event) => this.highlightSectionFor(pathOf(event.urlAfterRedirects)));
 
-    afterNextRender(() => {
-      this.updateActiveSection();
-    });
-  }
-
-  protected onBrandClick(event: Event): void {
-    event.preventDefault();
-    this.closeMenu();
-    goHomeTop(this.router);
-  }
-
-  private scrollFrame?: number;
-
-  @HostListener('window:scroll')
-  protected onWindowScroll(): void {
-    // Scroll fires many times per frame; measure layout at most once per frame.
-    if (this.scrollFrame !== undefined) {
-      return;
-    }
-
-    this.scrollFrame = requestAnimationFrame(() => {
-      this.scrollFrame = undefined;
-      this.updateActiveSection();
-    });
+    afterNextRender(() => this.updateActiveSection());
   }
 
   protected toggleMenu(): void {
-    this.isMenuOpen.update(isOpen => !isOpen);
+    this.isMenuOpen.update((isOpen) => !isOpen);
   }
 
   protected closeMenu(): void {
     this.isMenuOpen.set(false);
   }
 
-  protected toggleTheme(): void {
-    this.themeService.toggle();
-  }
+  private highlightSectionFor(path: string): void {
+    if (path !== HOME_PATH) {
+      this.activeSection.set(PROJECTS_SECTION_ID);
+      return;
+    }
 
-  protected toggleLanguage(): void {
-    this.language.toggle();
-  }
-
-  private setupRouterListener(): void {
-    this.router.events
-      .pipe(
-        filter(
-          event => event instanceof NavigationEnd
-        )
-      )
-      .subscribe(event => {
-        const navigation = event as NavigationEnd;
-
-        if (
-          navigation.urlAfterRedirects.startsWith(
-            '/projects/'
-          )
-        ) {
-          this.activeSection.set('projects');
-          return;
-        }
-
-        if (
-          navigation.urlAfterRedirects === '/'
-        ) {
-          setTimeout(() => {
-            this.updateActiveSection();
-          });
-        }
-      });
+    if (this.isBrowser) {
+      requestAnimationFrame(() => this.updateActiveSection());
+    }
   }
 
   private updateActiveSection(): void {
-    if (typeof document === 'undefined') {
+    if (!this.isBrowser) {
       return;
     }
 
-    const sections =
-      Array.from(
-        document.querySelectorAll<HTMLElement>(
-          'section[id]'
-        )
-      );
+    const sections = Array.from(this.document.querySelectorAll<HTMLElement>('section[id]'));
+    const passedSections = sections.filter(
+      (section) => section.getBoundingClientRect().top <= ACTIVE_SECTION_THRESHOLD_PX,
+    );
 
-    if (!sections.length) {
-      return;
-    }
-
-    const navbarOffset = 140;
-
-    let currentSection = 'home';
-
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-
-      if (rect.top <= navbarOffset) {
-        currentSection = section.id;
-      }
-    }
-
-    this.activeSection.set(currentSection);
+    this.activeSection.set(passedSections.at(-1)?.id ?? FIRST_SECTION_ID);
   }
 }

@@ -1,10 +1,9 @@
 import { LocalizedString } from '../i18n/locale';
 
 export interface Certification {
-  title: LocalizedString | string;
+  title: LocalizedString;
   issuer: string;
-  category: string;
-  image?: string;
-  date?: LocalizedString;
-  credentialId?: string;
+  image: string;
+  date: LocalizedString;
+  credentialId: string;
 }

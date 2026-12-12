@@ -1,10 +1,11 @@
 import { LocalizedString } from '../i18n/locale';
+import { IconName } from './icon-name.model';
 
 export interface ContactLink {
-  label: LocalizedString | string;
-  value: LocalizedString | string;
-  url: LocalizedString | string;
-  icon: 'email' | 'linkedin' | 'github' | 'download' | 'coffee';
+  label: LocalizedString;
+  value: LocalizedString;
+  url: LocalizedString;
+  icon: IconName;
   external?: boolean;
-  download?: boolean;
+  downloadFileName?: LocalizedString;
 }

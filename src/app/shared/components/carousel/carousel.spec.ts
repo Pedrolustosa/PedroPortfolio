@@ -1,51 +1,50 @@
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Carousel } from './carousel';
 import { CarouselSlideDirective } from './carousel-slide.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Carousel, CarouselSlideDirective],
   template: `
     <div style="width: 900px">
-      <app-carousel [autoplay]="false" [perView]="[2, 2, 2]">
+      <app-carousel [autoplay]="false" [slidesPerView]="{ mobile: 2, tablet: 2, desktop: 2 }">
         @for (item of items; track item) {
           <article appCarouselSlide>{{ item }}</article>
         }
       </app-carousel>
     </div>
-  `
+  `,
 })
 class Host {
   items = [1, 2, 3, 4, 5];
 }
 
-/** Exposes the protected carousel API to the tests. */
-type CarouselApi = {
+interface ProtectedCarouselApi {
   activeIndex(): number;
   maxIndex(): number;
   next(): void;
-  prev(): void;
+  previous(): void;
   goTo(index: number): void;
-};
+}
 
 describe('Carousel', () => {
   let fixture: ComponentFixture<Host>;
-  let carousel: CarouselApi;
+  let carousel: ProtectedCarouselApi;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Host],
-      providers: [provideZonelessChangeDetection()]
+      providers: [provideZonelessChangeDetection()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     fixture.detectChanges();
 
-    carousel = fixture.debugElement.query(
-      el => el.componentInstance instanceof Carousel
-    ).componentInstance as unknown as CarouselApi;
+    carousel = fixture.debugElement.query((el) => el.componentInstance instanceof Carousel)
+      .componentInstance as unknown as ProtectedCarouselApi;
   });
 
   it('stops at the last position where a full page of slides is visible', () => {
@@ -53,7 +52,7 @@ describe('Carousel', () => {
   });
 
   it('wraps around when moving past either end', () => {
-    carousel.prev();
+    carousel.previous();
     expect(carousel.activeIndex()).toBe(3);
 
     carousel.next();

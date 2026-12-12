@@ -1,182 +1,105 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
+  <head>
+    <meta charset="utf-8" />
 
-  <title>Pedro Lustosa | Software Engineer</title>
+    <title>Pedro Lustosa | Software Engineer</title>
 
-  <base href="/">
+    <base href="/" />
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta
-    name="description"
-    content="Pedro Lustosa — Software Engineer especializado em desenvolvimento full stack, arquitetura de software, cloud e aplicações escaláveis."
-  >
+    <meta
+      name="description"
+      content="Pedro Lustosa — Software Engineer especializado em desenvolvimento full stack, arquitetura de software, cloud e aplicações escaláveis."
+    />
 
-  <meta
-    name="author"
-    content="Pedro Henrique Lustosa e Silva"
-  >
+    <meta name="author" content="Pedro Henrique Lustosa e Silva" />
 
-  <meta
-    name="keywords"
-    content=".NET, Angular, React, Node.js, TypeScript, Software Engineer, Full Stack, AWS, Azure, Clean Architecture, DDD, CQRS"
-  >
+    <meta
+      name="keywords"
+      content=".NET, Angular, React, Node.js, TypeScript, Software Engineer, Full Stack, AWS, Azure, Clean Architecture, DDD, CQRS"
+    />
 
-  <meta
-    name="robots"
-    content="index, follow"
-  >
+    <meta name="robots" content="index, follow" />
 
-  <meta
-    name="theme-color"
-    content="#070707"
-  >
+    <meta name="theme-color" content="#070707" />
 
-  <script>
-    (function () {
-      try {
-        var themeKey = 'pedro-portfolio-theme';
-        var storedTheme = localStorage.getItem(themeKey);
-        var theme =
-          storedTheme === 'light' || storedTheme === 'dark'
-            ? storedTheme
-            : window.matchMedia('(prefers-color-scheme: light)').matches
-              ? 'light'
-              : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
+    <script>
+      (function () {
+        try {
+          var themeKey = 'pedro-portfolio-theme';
+          var storedTheme = localStorage.getItem(themeKey);
+          var theme =
+            storedTheme === 'light' || storedTheme === 'dark'
+              ? storedTheme
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
 
-        var localeKey = 'pedro-portfolio-locale';
-        var storedLocale = localStorage.getItem(localeKey);
-        var locale =
-          storedLocale === 'pt' || storedLocale === 'en'
-            ? storedLocale
-            : (navigator.language || '').toLowerCase().indexOf('en') === 0
-              ? 'en'
-              : 'pt';
-        document.documentElement.setAttribute(
-          'lang',
-          locale === 'pt' ? 'pt-BR' : 'en'
-        );
-      } catch (e) {}
-    })();
-  </script>
+          var localeKey = 'pedro-portfolio-locale';
+          var storedLocale = localStorage.getItem(localeKey);
+          var locale =
+            storedLocale === 'pt' || storedLocale === 'en'
+              ? storedLocale
+              : (navigator.language || '').toLowerCase().indexOf('en') === 0
+                ? 'en'
+                : 'pt';
+          document.documentElement.setAttribute('lang', locale === 'pt' ? 'pt-BR' : 'en');
+        } catch (e) {}
+      })();
+    </script>
 
+    <meta property="og:type" content="website" />
 
-  <meta
-    property="og:type"
-    content="website"
-  >
+    <meta property="og:title" content="Pedro Lustosa | Software Engineer" />
 
-  <meta
-    property="og:title"
-    content="Pedro Lustosa | Software Engineer"
-  >
+    <meta
+      property="og:description"
+      content="Portfolio profissional de Pedro Lustosa — Software Engineer."
+    />
 
-  <meta
-    property="og:description"
-    content="Portfolio profissional de Pedro Lustosa — Software Engineer."
-  >
+    <meta property="og:url" content="https://pedrolustosa.vercel.app/" />
 
-  <meta
-    property="og:url"
-    content="https://pedro-portfolio-blue.vercel.app/"
-  >
+    <meta property="og:site_name" content="Pedro Lustosa" />
 
-  <meta
-    property="og:site_name"
-    content="Pedro Lustosa"
-  >
+    <meta property="og:image" content="https://pedrolustosa.vercel.app/og-image.jpg" />
 
-  <meta
-    property="og:image"
-    content="https://pedro-portfolio-blue.vercel.app/og-image.jpg"
-  >
+    <meta property="og:image:width" content="1200" />
 
-  <meta
-    property="og:image:width"
-    content="1200"
-  >
+    <meta property="og:image:height" content="630" />
 
-  <meta
-    property="og:image:height"
-    content="630"
-  >
+    <meta property="og:image:alt" content="Pedro Lustosa — Software Engineer" />
 
-  <meta
-    property="og:image:alt"
-    content="Pedro Lustosa — Software Engineer"
-  >
+    <meta property="og:locale" content="pt_BR" />
 
-  <meta
-    property="og:locale"
-    content="pt_BR"
-  >
+    <meta name="twitter:card" content="summary_large_image" />
 
+    <meta name="twitter:title" content="Pedro Lustosa | Software Engineer" />
 
-  <meta
-    name="twitter:card"
-    content="summary_large_image"
-  >
+    <meta
+      name="twitter:description"
+      content="Portfolio profissional de Pedro Lustosa — Software Engineer."
+    />
 
-  <meta
-    name="twitter:title"
-    content="Pedro Lustosa | Software Engineer"
-  >
+    <meta name="twitter:image" content="https://pedrolustosa.vercel.app/og-image.jpg" />
 
-  <meta
-    name="twitter:description"
-    content="Portfolio profissional de Pedro Lustosa — Software Engineer."
-  >
+    <link rel="canonical" href="https://pedrolustosa.vercel.app/" />
 
-  <meta
-    name="twitter:image"
-    content="https://pedro-portfolio-blue.vercel.app/og-image.jpg"
-  >
+    <link rel="manifest" href="manifest.json" />
 
-  <link
-    rel="canonical"
-    href="https://pedro-portfolio-blue.vercel.app/"
-  >
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png" />
 
-  <link
-    rel="manifest"
-    href="manifest.json"
-  >
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
-  <link
-    rel="apple-touch-icon"
-    sizes="180x180"
-    href="apple-icon-180x180.png"
-  >
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
-  <link
-    rel="icon"
-    type="image/x-icon"
-    href="favicon.ico"
-  >
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  </head>
 
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="32x32"
-    href="favicon-32x32.png"
-  >
-
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="16x16"
-    href="favicon-16x16.png"
-  >
-</head>
-
-<body>
-  <app-root></app-root>
-</body>
+  <body>
+    <app-root></app-root>
+  </body>
 </html>

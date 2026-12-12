@@ -1,36 +1,29 @@
 import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 
-import { PROJECT_CASES } from './core/data/project-cases.data';
-
-const SITE_TITLE = 'Pedro Lustosa | Software Engineer';
+import { findProjectBySlug } from '@core/data/projects.data';
+import { SITE_TITLE, projectPageTitle } from '@core/site';
+import { projectExists } from './features/projects/project-case/project-exists.guard';
 
 const projectTitle = (route: ActivatedRouteSnapshot): string => {
-  const project = PROJECT_CASES.find(
-    item => item.slug === route.paramMap.get('slug')
-  );
-
-  return project ? `${project.title} | Pedro Lustosa` : SITE_TITLE;
+  const project = findProjectBySlug(route.paramMap.get('slug'));
+  return project ? projectPageTitle(project.title) : SITE_TITLE;
 };
 
 export const routes: Routes = [
   {
     path: '',
     title: SITE_TITLE,
-    loadComponent: () =>
-      import('./features/home/home')
-        .then(m => m.Home)
+    loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
-
   {
     path: 'projects/:slug',
     title: projectTitle,
+    canMatch: [projectExists],
     loadComponent: () =>
-      import('./features/projects/projects')
-        .then(m => m.Projects)
+      import('./features/projects/project-case/project-case').then((m) => m.ProjectCasePage),
   },
-
   {
     path: '**',
-    redirectTo: ''
-  }
+    redirectTo: '',
+  },
 ];

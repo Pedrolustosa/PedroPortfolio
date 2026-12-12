@@ -1,248 +1,89 @@
-<section
-  id="home"
-  class="relative min-h-screen overflow-hidden"
->
-
+<section id="home" class="relative min-h-screen overflow-hidden">
   <div
-    class="pointer-events-none absolute inset-0
-           bg-[radial-gradient(circle_at_12%_18%,rgba(61,206,122,0.18),transparent_26%),radial-gradient(circle_at_78%_28%,rgba(212,175,55,0.12),transparent_30%)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(61,206,122,0.18),transparent_26%),radial-gradient(circle_at_78%_28%,rgba(212,175,55,0.12),transparent_30%)]"
   ></div>
 
   <div
-    class="hero-glow pointer-events-none
-           absolute right-[8%] top-[20%]
-           h-72 w-72 rounded-full
-           bg-blue-500/10
-           blur-3xl"
+    class="hero-glow pointer-events-none absolute right-[8%] top-[20%] h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"
   ></div>
 
   <div
-    class="pointer-events-none absolute
-           inset-x-0 bottom-0
-           h-40
-           bg-gradient-to-t
-           from-[#080b12]
-           to-transparent"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080b12] to-transparent"
   ></div>
 
-
-
-  <div
-    class="container relative
-           flex min-h-screen
-           items-center
-           pt-24"
-  >
-
-    <div
-      class="grid w-full
-             items-center
-             gap-16
-             lg:grid-cols-[1.1fr_0.9fr]"
-    >
-
-
+  <div class="container relative flex min-h-screen items-center pt-24">
+    <div class="grid w-full items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
-
         <div
-          class="hero-enter
-                 mb-8
-                 inline-flex
-                 items-center
-                 gap-2
-                 rounded-full
-                 border border-emerald-400/20
-                 bg-emerald-400/5
-                 px-3 py-1.5"
+          class="hero-enter mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1.5"
         >
+          <span class="status-dot h-2 w-2 rounded-full bg-emerald-400"></span>
 
-          <span
-            class="status-dot
-                   h-2 w-2
-                   rounded-full
-                   bg-emerald-400"
-          ></span>
-
-          <span
-            class="text-xs
-                   font-medium
-                   text-emerald-300"
-          >
+          <span class="text-xs font-medium text-emerald-300">
             {{ 'hero.available' | t }}
           </span>
-
         </div>
 
-
         <p
-          class="hero-enter
-                 hero-enter-delay-1
-                 mb-4
-                 text-sm
-                 font-medium
-                 uppercase
-                 tracking-[0.3em]
-                 text-blue-400"
+          class="hero-enter hero-enter-delay-1 mb-4 text-sm font-medium uppercase tracking-[0.3em] text-blue-400"
         >
           Software Engineer
         </p>
 
-
         <h1
-          class="hero-enter
-                 hero-enter-delay-2
-                 max-w-4xl
-                 text-6xl
-                 font-bold
-                 leading-[0.95]
-                 tracking-tight
-                 text-white
-                 sm:text-7xl
-                 lg:text-8xl"
+          class="hero-enter hero-enter-delay-2 max-w-4xl text-6xl font-bold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl"
         >
           Pedro
 
-          <span
-            class="brand-accent"
-          >
-            Lustosa.
-          </span>
+          <span class="brand-accent"> Lustosa. </span>
         </h1>
 
-
         <p
-          class="hero-enter
-                 hero-enter-delay-3
-                 mt-8
-                 max-w-2xl
-                 text-lg
-                 leading-relaxed
-                 text-slate-400
-                 sm:text-xl"
+          class="hero-enter hero-enter-delay-3 mt-8 max-w-2xl text-lg leading-relaxed text-slate-400 sm:text-xl"
         >
           {{ 'hero.bio' | t }}
         </p>
 
-
-        <div
-          class="hero-enter
-                 hero-enter-delay-3
-                 mt-8
-                 flex
-                 flex-wrap
-                 gap-2"
-        >
-
-          @for (
-            technology of technologies;
-            track technology.label
-          ) {
-
+        <div class="hero-enter hero-enter-delay-3 mt-8 flex flex-wrap gap-2">
+          @for (technology of technologies; track technology.label) {
             <span
-              class="inline-flex
-                     items-center
-                     gap-2
-                     rounded-full
-                     border border-slate-700
-                     bg-slate-900/70
-                     px-3 py-1.5
-                     text-xs
-                     font-medium
-                     text-slate-300
-                     transition-all
-                     duration-200
-                     hover:border-blue-400/50
-                     hover:bg-blue-500/10
-                     hover:text-blue-200"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-all duration-200 hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-blue-200"
             >
               <app-icon [name]="technology.icon" />
               {{ technology.label }}
             </span>
-
           }
-
         </div>
 
-
-        <div
-          class="hero-enter
-                 hero-enter-delay-4
-                 mt-10
-                 flex
-                 flex-wrap
-                 gap-4"
-        >
-
-          <a
-            href="#projects"
-            class="btn-primary"
-          >
+        <div class="hero-enter hero-enter-delay-4 mt-10 flex flex-wrap gap-4">
+          <a href="#projects" class="btn-primary">
             {{ 'hero.ctaProjects' | t }}
 
-            <span aria-hidden="true">
-              →
-            </span>
+            <span aria-hidden="true"> → </span>
           </a>
-
 
           <a
             [href]="resumeUrl | localize"
-            [attr.download]="(resumeUrl | localize).slice(1)"
+            [attr.download]="resumeFileName | localize"
             class="btn-secondary"
           >
             {{ 'hero.ctaResume' | t }}
           </a>
 
-
-          <a
-            href="#contact"
-            class="btn-secondary"
-          >
+          <a href="#contact" class="btn-secondary">
             {{ 'hero.ctaContact' | t }}
           </a>
-
         </div>
-
       </div>
 
-
-
       <div class="mt-16 lg:mt-0">
-
-        <div
-          class="hero-card
-                 relative
-                 mx-auto
-                 max-w-md"
-        >
-
+        <div class="hero-card relative mx-auto max-w-md">
           <div
-            class="hero-glow
-                   pointer-events-none
-                   absolute
-                   inset-0
-                   rounded-3xl
-                   bg-blue-500/10
-                   blur-3xl"
+            class="hero-glow pointer-events-none absolute inset-0 rounded-3xl bg-blue-500/10 blur-3xl"
           ></div>
 
-
-          <div
-            class="surface-card
-                   accent-card
-                   relative
-                   overflow-hidden
-                   p-2"
-          >
-
-            <div
-              class="relative
-                     overflow-hidden
-                     rounded-2xl
-                     border
-                     border-slate-800"
-            >
-
+          <div class="surface-card accent-card relative overflow-hidden p-2">
+            <div class="relative overflow-hidden rounded-2xl border border-slate-800">
               <img
                 src="/profile-960.webp"
                 srcset="/profile-480.webp 480w, /profile-960.webp 960w"
@@ -252,114 +93,38 @@
                 fetchpriority="high"
                 decoding="async"
                 alt="Pedro Lustosa"
-                class="h-[360px]
-                       w-full
-                       object-cover
-                       object-top
-                       transition-transform
-                       duration-700
-                       hover:scale-105
-                       sm:h-[440px]
-                       lg:h-[520px]"
+                class="h-[360px] w-full object-cover object-top transition-transform duration-700 hover:scale-105 sm:h-[440px] lg:h-[520px]"
               />
 
-
               <div
-                class="pointer-events-none
-                       absolute
-                       inset-0
-                       bg-gradient-to-t
-                       from-[#080b12]/80
-                       via-transparent
-                       to-transparent"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b12]/80 via-transparent to-transparent"
               ></div>
 
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <p class="text-lg font-semibold text-white">Pedro Lustosa</p>
 
-              <div
-                class="absolute
-                       bottom-0
-                       left-0
-                       right-0
-                       p-6"
-              >
-
-                <p
-                  class="text-lg
-                         font-semibold
-                         text-white"
-                >
-                  Pedro Lustosa
-                </p>
-
-                <p
-                  class="mt-1
-                         text-xs
-                         uppercase
-                         tracking-[0.25em]
-                         text-blue-300"
-                >
+                <p class="mt-1 text-xs uppercase tracking-[0.25em] text-blue-300">
                   Software Engineer
                 </p>
-
               </div>
-
             </div>
-
           </div>
 
-
-          <div
-            class="mt-5
-                   text-center"
-          >
-
-            <p
-              class="text-xs
-                     text-slate-500"
-            >
-              Full Stack · Architecture · Cloud
-            </p>
-
+          <div class="mt-5 text-center">
+            <p class="text-xs text-muted">Full Stack · Architecture · Cloud</p>
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
-
-
 
   <div
-    class="absolute
-           bottom-8
-           left-1/2
-           hidden
-           -translate-x-1/2
-           flex-col
-           items-center
-           gap-3
-           md:flex"
+    class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
   >
-
-    <span
-      class="text-[10px]
-             uppercase
-             tracking-[0.3em]
-             text-slate-600"
-    >
-      Scroll
+    <span class="text-[10px] uppercase tracking-[0.3em] text-muted">
+      {{ 'hero.scroll' | t }}
     </span>
 
-    <div
-      class="h-8 w-px
-             bg-gradient-to-b
-             from-blue-400/50
-             to-transparent"
-    ></div>
-
+    <div class="h-8 w-px bg-gradient-to-b from-blue-400/50 to-transparent"></div>
   </div>
-
 </section>

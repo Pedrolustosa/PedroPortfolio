@@ -1,44 +1,39 @@
-import {
-  Directive,
-  ElementRef,
-  OnDestroy,
-  afterNextRender,
-  inject
-} from '@angular/core';
+import { Directive, ElementRef, OnDestroy, afterNextRender, inject } from '@angular/core';
+
+const VISIBLE_RATIO_TO_REVEAL = 0.12;
 
 @Directive({
-  selector: '[appScrollReveal]'
+  selector: '[appScrollReveal]',
 })
 export class ScrollRevealDirective implements OnDestroy {
-  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private observer?: IntersectionObserver;
 
   constructor() {
-    // Browser-only: prerendered HTML keeps content visible for crawlers.
-    afterNextRender(() => this.observe());
+    afterNextRender(() => this.hideUntilScrolledIntoView());
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
   }
 
-  private observe(): void {
-    const element = this.elementRef.nativeElement;
-
-    element.classList.add('scroll-reveal');
+  private hideUntilScrolledIntoView(): void {
+    this.element.classList.add('scroll-reveal');
 
     this.observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          element.classList.add('is-visible');
-          this.observer?.unobserve(element);
+        if (entry?.isIntersecting) {
+          this.reveal();
         }
       },
-      {
-        threshold: 0.12
-      }
+      { threshold: VISIBLE_RATIO_TO_REVEAL },
     );
 
-    this.observer.observe(element);
+    this.observer.observe(this.element);
+  }
+
+  private reveal(): void {
+    this.element.classList.add('is-visible');
+    this.observer?.unobserve(this.element);
   }
 }

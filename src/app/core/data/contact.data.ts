@@ -1,37 +1,39 @@
-import { L } from '../i18n/locale';
+import { localized, sameInEveryLocale } from '../i18n/locale';
 import { ContactLink } from '../models/contact.model';
 
-export const RESUME_URL = L(
-  '/Curriculo_Pedro_Lustosa.pdf',
-  '/Resume_Pedro_Lustosa.pdf'
+export const RESUME_FILE_NAME = localized(
+  'Curriculo_Pedro_Lustosa.pdf',
+  'Resume_Pedro_Lustosa.pdf',
 );
 
-export const CONTACT_LINKS: ContactLink[] = [
+export const RESUME_URL = localized(`/${RESUME_FILE_NAME.pt}`, `/${RESUME_FILE_NAME.en}`);
+
+export const CONTACT_LINKS: readonly ContactLink[] = [
   {
-    label: 'E-mail',
-    value: 'pedroeternalss@gmail.com',
-    url: 'mailto:pedroeternalss@gmail.com',
-    icon: 'email'
+    label: sameInEveryLocale('E-mail'),
+    value: sameInEveryLocale('pedroeternalss@gmail.com'),
+    url: sameInEveryLocale('mailto:pedroeternalss@gmail.com'),
+    icon: 'email',
   },
   {
-    label: 'LinkedIn',
-    value: 'Pedro Henrique Lustosa e Silva',
-    url: 'https://www.linkedin.com/in/pedrolustosadev/',
+    label: sameInEveryLocale('LinkedIn'),
+    value: sameInEveryLocale('Pedro Henrique Lustosa e Silva'),
+    url: sameInEveryLocale('https://www.linkedin.com/in/pedrolustosadev/'),
     icon: 'linkedin',
-    external: true
+    external: true,
   },
   {
-    label: 'GitHub',
-    value: 'Pedrolustosa',
-    url: 'https://github.com/Pedrolustosa',
+    label: sameInEveryLocale('GitHub'),
+    value: sameInEveryLocale('Pedrolustosa'),
+    url: sameInEveryLocale('https://github.com/Pedrolustosa'),
     icon: 'github',
-    external: true
+    external: true,
   },
   {
-    label: L('Currículo', 'Resume'),
-    value: L('Baixar PDF', 'Download PDF'),
+    label: localized('Currículo', 'Resume'),
+    value: localized('Baixar PDF', 'Download PDF'),
     url: RESUME_URL,
     icon: 'download',
-    download: true
-  }
+    downloadFileName: RESUME_FILE_NAME,
+  },
 ];

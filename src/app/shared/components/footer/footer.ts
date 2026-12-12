@@ -1,25 +1,17 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
+import { CLOCK } from '@core/browser/clock';
+import { HomeLinkDirective } from '../../directives/home-link.directive';
 import { Icon } from '../../icon/icon';
-import { goHomeTop } from '../../utils/go-home';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-footer',
-  imports: [Icon, TranslatePipe],
+  imports: [Icon, TranslatePipe, HomeLinkDirective],
   templateUrl: './footer.html',
-  styleUrl: './footer.css'
+  styleUrl: './footer.css',
 })
 export class Footer {
-
-  protected readonly year = new Date().getFullYear();
-
-  private readonly router = inject(Router);
-
-  protected onBrandClick(event: Event): void {
-    event.preventDefault();
-    goHomeTop(this.router);
-  }
-
+  protected readonly year = inject(CLOCK)().getFullYear();
 }

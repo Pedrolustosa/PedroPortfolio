@@ -1,29 +1,30 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
-import { Hero } from './hero/hero';
-import { About } from './about/about';
-import { Skills } from './skills/skills';
-import { Projects } from '../projects/projects';
-import { Experience } from './experience/experience';
-import { Journey } from './journey/journey';
-import { Education } from './education/education';
-import { Certifications } from './certifications/certifications';
-import { Contact } from './contact/contact';
+import { HeroSection } from './hero/hero';
+import { AboutSection } from './about/about';
+import { SkillsSection } from './skills/skills';
+import { ProjectsSection } from './projects/projects';
+import { ExperienceSection } from './experience/experience';
+import { JourneySection } from './journey/journey';
+import { EducationSection } from './education/education';
+import { CertificationsSection } from './certifications/certifications';
+import { ContactSection } from './contact/contact';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-home',
   imports: [
-    Hero,
-    About,
-    Skills,
-    Projects,
-    Experience,
-    Journey,
-    Education,
-    Certifications,
-    Contact
+    HeroSection,
+    AboutSection,
+    SkillsSection,
+    ProjectsSection,
+    ExperienceSection,
+    JourneySection,
+    EducationSection,
+    CertificationsSection,
+    ContactSection,
   ],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrl: './home.css',
 })
 export class Home {}

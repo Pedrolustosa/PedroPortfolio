@@ -4,8 +4,8 @@ import { Education } from '../models/education.model';
 export const EDUCATION: Education[] = [
   {
     title: localized(
-      'Pós-graduação Lato Sensu em Inteligência Artificial',
-      'Postgraduate Specialization in Artificial Intelligence',
+      'Pós-graduação em Inteligência Artificial',
+      'Postgraduate Degree in Artificial Intelligence',
     ),
     institution: 'Universidade de Pernambuco',
     location: localized('Recife, Pernambuco', 'Recife, Pernambuco'),
@@ -15,8 +15,8 @@ export const EDUCATION: Education[] = [
   },
   {
     title: localized(
-      'Pós-graduação Lato Sensu em Ciência de Dados e Analytics',
-      'Postgraduate Specialization in Data Science and Analytics',
+      'Pós-graduação em Ciência de Dados e Analytics',
+      'Postgraduate Degree in Data Science and Analytics',
     ),
     institution: 'Universidade de Pernambuco',
     location: localized('Recife, Pernambuco', 'Recife, Pernambuco'),
@@ -38,7 +38,7 @@ export const EDUCATION: Education[] = [
   {
     title: localized(
       'Técnico em Manutenção e Suporte em Informática',
-      'Technical Degree in IT Maintenance and Support',
+      'Technical Diploma in Computer Maintenance and Support',
     ),
     institution: 'Escola Técnica Estadual Professor Agamenon Magalhães',
     location: localized('Recife, Pernambuco', 'Recife, Pernambuco'),

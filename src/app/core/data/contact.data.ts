@@ -3,7 +3,7 @@ import { ContactLink } from '../models/contact.model';
 
 export const RESUME_FILE_NAME = localized(
   'Curriculo_Pedro_Lustosa.pdf',
-  'Resume_Pedro_Lustosa.pdf',
+  'Pedro_Lustosa_Resume.pdf',
 );
 
 export const RESUME_URL = localized(`/${RESUME_FILE_NAME.pt}`, `/${RESUME_FILE_NAME.en}`);

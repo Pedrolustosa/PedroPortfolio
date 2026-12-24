@@ -69,8 +69,8 @@ export const TRANSLATIONS = {
     en: 'Available for new projects',
   },
   'hero.bio': {
-    pt: 'Desenvolvedor de software especializado na construção de aplicações escaláveis, performáticas e orientadas a boas práticas de engenharia.',
-    en: 'Software engineer focused on building scalable, high-performance applications guided by solid engineering practices.',
+    pt: 'Desenvolvedor de software com foco em .NET e Angular, arquitetura de software e IA generativa, na construção de aplicações escaláveis.',
+    en: 'Software developer focused on .NET and Angular, software architecture, and generative AI, building scalable applications.',
   },
   'hero.scroll': { pt: 'Role', en: 'Scroll' },
   'hero.ctaProjects': { pt: 'Ver projetos', en: 'View projects' },
@@ -111,6 +111,20 @@ export const TRANSLATIONS = {
     en: 'Experience with relational and non-relational databases.',
   },
 
+  'about.aiEyebrow': { pt: 'IA no desenvolvimento', en: 'AI in development' },
+  'about.aiTitle': {
+    pt: 'IA no fluxo de trabalho, todos os dias.',
+    en: 'AI in my workflow, every day.',
+  },
+  'about.aiBody': {
+    pt: 'Uso ferramentas de IA em todo o ciclo de desenvolvimento: implementação, revisão de código, refatoração, documentação e testes. Também construo serviços de IA generativa com AWS Bedrock, Hugging Face e Python (FastAPI) para resumir e classificar textos.',
+    en: 'I use AI tools across the whole development cycle: implementation, code review, refactoring, documentation, and testing. I also build generative AI services with AWS Bedrock, Hugging Face, and Python (FastAPI) to summarize and classify text.',
+  },
+  'about.aiToolsAria': {
+    pt: 'Ferramentas de IA que uso no desenvolvimento',
+    en: 'AI tools I use in development',
+  },
+
   'skills.eyebrow': { pt: '02 — Stack', en: '02 — Stack' },
   'skills.titleLead': { pt: 'Tecnologias', en: 'Technologies' },
   'skills.titleAccent': { pt: 'que utilizo.', en: 'I work with.' },
@@ -130,10 +144,10 @@ export const TRANSLATIONS = {
     en: 'ideas into software.',
   },
   'projects.intro': {
-    pt: 'Produto open source no GitHub, em que aplico arquitetura, segurança e boas práticas de engenharia de software de ponta a ponta — do backend em .NET ao frontend em Angular.',
-    en: 'An open-source product on GitHub where I apply architecture, security, and software engineering best practices end to end — from the .NET backend to the Angular frontend.',
+    pt: 'Projetos com código no GitHub, em que aplico arquitetura, segurança e testes automatizados, com backend em .NET e Python e frontend em Angular.',
+    en: 'Projects with their code on GitHub, where I apply architecture, security, and automated testing, with .NET and Python backends and Angular frontends.',
   },
-  'projects.aria': { pt: 'Projeto em destaque', en: 'Featured project' },
+  'projects.aria': { pt: 'Projetos', en: 'Projects' },
   'projects.viewCase': { pt: 'Ver Case Study', en: 'View case study' },
   'projects.demo': { pt: 'Ver demo', en: 'Live demo' },
   'projects.back': { pt: 'Voltar para projetos', en: 'Back to projects' },
@@ -152,6 +166,8 @@ export const TRANSLATIONS = {
   },
   'projects.viewGithub': { pt: 'Ver no GitHub', en: 'View on GitHub' },
   'projects.featured': { pt: 'Destaque', en: 'Featured' },
+  'projects.stageCompleted': { pt: 'Concluído', en: 'Completed' },
+  'projects.stageInProgress': { pt: 'Em construção', en: 'In progress' },
   'projects.overviewEyebrow': { pt: 'Visão geral', en: 'Overview' },
   'projects.architectureEyebrow': { pt: 'Arquitetura', en: 'Architecture' },
   'projects.decisionsEyebrow': { pt: 'Decisões técnicas', en: 'Technical decisions' },
@@ -176,8 +192,8 @@ export const TRANSLATIONS = {
     en: 'constant evolution.',
   },
   'journey.intro': {
-    pt: 'Da infraestrutura ao desenvolvimento de software, passando por dados, arquitetura, cloud e IA generativa com integrações às principais APIs do mercado.',
-    en: 'From infrastructure to software development — through data, architecture, cloud, and generative AI with integrations to leading market APIs.',
+    pt: 'Da infraestrutura ao desenvolvimento de software, passando por dados, arquitetura, cloud e IA generativa.',
+    en: 'From infrastructure to software development — through data, architecture, cloud, and generative AI.',
   },
 
   'education.eyebrow': { pt: '06 — Formação', en: '06 — Education' },

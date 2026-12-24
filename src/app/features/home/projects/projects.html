@@ -37,7 +37,7 @@
               </div>
 
               <div class="p-8">
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span class="text-xs uppercase tracking-wider text-blue-400/70">
                     {{ project.category }}
                   </span>
@@ -45,6 +45,16 @@
                   @if (project.featured) {
                     <span class="badge-accent !px-2 !py-0.5 !text-[10px] uppercase tracking-wider">
                       {{ 'projects.featured' | t }}
+                    </span>
+                  }
+
+                  @if (project.stage === 'in-progress') {
+                    <span class="badge-accent !px-2 !py-0.5 !text-[10px] uppercase tracking-wider">
+                      {{ 'projects.stageInProgress' | t }}
+                    </span>
+                  } @else {
+                    <span class="badge-success !px-2 !py-0.5 !text-[10px] uppercase tracking-wider">
+                      {{ 'projects.stageCompleted' | t }}
                     </span>
                   }
                 </div>

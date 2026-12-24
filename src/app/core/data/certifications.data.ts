@@ -4,7 +4,7 @@ import { Certification } from '../models/certification.model';
 export const CERTIFICATIONS: readonly Certification[] = [
   {
     title: sameInEveryLocale(
-      'Microsoft Certified: Security, Compliance, and Identity Fundamentals',
+      'Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)',
     ),
     issuer: 'Microsoft',
     image: '/certifications/microsoft-sci-fundamentals.jpg',
@@ -12,7 +12,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     credentialId: 'I360-6437',
   },
   {
-    title: sameInEveryLocale('Microsoft Certified: Azure Fundamentals'),
+    title: sameInEveryLocale('Microsoft Certified: Azure Fundamentals (AZ-900)'),
     issuer: 'Microsoft',
     image: '/certifications/microsoft-azure-fundamentals.png',
     date: localized('26 de junho de 2022', 'June 26, 2022'),
@@ -26,7 +26,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     credentialId: 'I277-2564',
   },
   {
-    title: sameInEveryLocale('Microsoft Certified: Azure Data Fundamentals'),
+    title: sameInEveryLocale('Microsoft Certified: Azure Data Fundamentals (DP-900)'),
     issuer: 'Microsoft',
     image: '/certifications/microsoft-azure-data-fundamentals.png',
     date: localized('01 de maio de 2022', 'May 1, 2022'),

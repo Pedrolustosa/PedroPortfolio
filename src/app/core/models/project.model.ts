@@ -16,11 +16,14 @@ export interface CaseStudy {
   status: LocalizedString;
 }
 
+export type ProjectStage = 'completed' | 'in-progress';
+
 export interface Project {
   slug: string;
   title: string;
   category: string;
   featured: boolean;
+  stage: ProjectStage;
   teaser: LocalizedString;
   keyTechnologies: readonly string[];
   caseStudy: CaseStudy;

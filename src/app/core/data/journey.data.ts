@@ -46,8 +46,8 @@ export const JOURNEY_STEPS: readonly JourneyStep[] = [
     year: '2025',
     title: localized('IA Generativa', 'Generative AI'),
     description: localized(
-      'Aplicação de IA generativa em produtos e fluxos reais, com integrações às APIs modernas do momento — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI e AWS Bedrock — além de especialização acadêmica em Inteligência Artificial.',
-      'Applying generative AI in real products and workflows, integrating modern APIs — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, and AWS Bedrock — plus academic specialization in Artificial Intelligence.',
+      'Serviços de IA generativa com AWS Bedrock, Hugging Face e Python (FastAPI), uso diário de ferramentas de IA no desenvolvimento e pós-graduação em Inteligência Artificial.',
+      'Generative AI services with AWS Bedrock, Hugging Face, and Python (FastAPI), daily use of AI tools in development, and a postgraduate degree in Artificial Intelligence.',
     ),
   },
 ];

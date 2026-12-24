@@ -1,6 +1,13 @@
 import { localized } from '../i18n/locale';
 import { SkillGroup } from '../models/skill-group.model';
 
+export const AI_DEVELOPMENT_TOOLS: readonly string[] = [
+  'Claude Code',
+  'GitHub Copilot',
+  'ChatGPT',
+  'Cursor',
+];
+
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     title: 'Frontend',
@@ -8,7 +15,16 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       'Interfaces web e aplicações mobile.',
       'Web interfaces and mobile applications.',
     ),
-    technologies: ['Angular', 'TypeScript', 'JavaScript', 'React', 'React Native', 'Next.js'],
+    technologies: [
+      'Angular',
+      'TypeScript',
+      'JavaScript',
+      'React',
+      'Next.js',
+      'React Native',
+      'Vue.js',
+      'Tailwind CSS',
+    ],
   },
   {
     title: 'Backend',
@@ -16,7 +32,25 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       'APIs, serviços e regras de negócio.',
       'APIs, services, and business rules.',
     ),
-    technologies: ['.NET', 'C#', 'Node.js', 'NestJS', 'Python', 'REST APIs'],
+    technologies: [
+      '.NET',
+      'C#',
+      'ASP.NET Core',
+      'Entity Framework',
+      'Dapper',
+      'Node.js',
+      'NestJS',
+      'Python',
+      'FastAPI',
+    ],
+  },
+  {
+    title: 'AI',
+    description: localized(
+      'IA generativa em produtos e no dia a dia de desenvolvimento.',
+      'Generative AI in products and in day-to-day development.',
+    ),
+    technologies: [...AI_DEVELOPMENT_TOOLS, 'AWS Bedrock', 'Hugging Face', 'Machine Learning'],
   },
   {
     title: 'Architecture',
@@ -24,24 +58,54 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       'Práticas para sistemas sustentáveis.',
       'Practices for sustainable systems.',
     ),
-    technologies: ['Clean Architecture', 'DDD', 'CQRS', 'SOLID', 'Design Patterns'],
+    technologies: ['Clean Architecture', 'DDD', 'CQRS', 'SOLID', 'Design Patterns', 'REST APIs'],
   },
   {
-    title: 'Cloud',
-    description: localized('Serviços e aplicações em nuvem.', 'Cloud services and applications.'),
-    technologies: ['AWS', 'Azure', 'S3', 'AWS Bedrock', 'Azure DevOps'],
+    title: 'Cloud & DevOps',
+    description: localized(
+      'Nuvem, containers e entrega contínua.',
+      'Cloud, containers, and continuous delivery.',
+    ),
+    technologies: ['AWS', 'Azure', 'S3', 'Azure DevOps', 'Docker', 'CI/CD'],
   },
   {
     title: 'Data',
     description: localized('Persistência e modelagem de dados.', 'Data persistence and modeling.'),
-    technologies: ['SQL Server', 'PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'Cosmos DB'],
+    technologies: [
+      'SQL Server',
+      'PostgreSQL',
+      'MySQL',
+      'Oracle',
+      'MongoDB',
+      'Cosmos DB',
+      'Pandas',
+      'ETL',
+    ],
   },
   {
-    title: 'Messaging & Quality',
+    title: 'Messaging & Observability',
     description: localized(
-      'Integração, observabilidade e qualidade.',
-      'Integration, observability, and quality.',
+      'Mensageria, cache, automações e monitoramento.',
+      'Messaging, caching, automation, and monitoring.',
     ),
-    technologies: ['RabbitMQ', 'Serilog', 'xUnit', 'TDD', 'Git', 'GitLab'],
+    technologies: [
+      'RabbitMQ',
+      'Kafka',
+      'Redis',
+      'Hangfire',
+      'n8n',
+      'OpenTelemetry',
+      'Serilog',
+      'Prometheus',
+      'Jaeger',
+    ],
+  },
+  {
+    title: 'Quality & Process',
+    description: localized(
+      'Testes, versionamento e métodos ágeis.',
+      'Testing, version control, and agile methods.',
+    ),
+    technologies: ['TDD', 'xUnit', 'Git', 'GitLab', 'Scrum', 'Kanban', 'JIRA'],
   },
 ];

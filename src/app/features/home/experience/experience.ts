@@ -14,5 +14,5 @@ import { LocalizePipe, TranslatePipe } from '@shared/pipes/translate.pipe';
   styleUrl: './experience.css',
 })
 export class ExperienceSection {
-  protected readonly chronologicalExperiences = [...EXPERIENCES].reverse();
+  protected readonly experiences = EXPERIENCES;
 }

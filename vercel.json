@@ -29,6 +29,11 @@
   ],
   "redirects": [
     {
+      "source": "/Resume_Pedro_Lustosa.pdf",
+      "destination": "/Pedro_Lustosa_Resume.pdf",
+      "permanent": true
+    },
+    {
       "source": "/projects/salary360",
       "destination": "/#projects",
       "permanent": true

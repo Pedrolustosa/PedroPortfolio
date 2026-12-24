@@ -26,12 +26,12 @@
         <app-carousel
           [ariaLabel]="'experience.aria' | t"
           orientation="vertical"
-          [slidesPerView]="{ mobile: 1, tablet: 2, desktop: 2 }"
+          [slidesPerView]="{ mobile: 1, tablet: 1, desktop: 1 }"
           [intervalMs]="8000"
           [durationMs]="1000"
           [gapPx]="14"
         >
-          @for (experience of chronologicalExperiences; track experience.company) {
+          @for (experience of experiences; track experience.company) {
             <article appCarouselSlide class="group relative overflow-hidden pl-8">
               <div
                 class="absolute left-0 top-2 h-3 w-3 rounded-full border-[3px] border-zinc-950 bg-zinc-700 transition group-hover:bg-white"
@@ -60,7 +60,7 @@
                   {{ experience.role | localize }}
                 </p>
 
-                <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
+                <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
                   {{ experience.description | localize }}
                 </p>
 

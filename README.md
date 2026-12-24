@@ -30,7 +30,7 @@ A single-page Angular application with a dedicated, prerendered page for each pr
 ## Features
 
 - **Sections** — hero, about, skills, projects, experience, journey, education, certifications and contact
-- **Project case study** — [IdentityHub](https://github.com/Pedrolustosa/IdentityHub) at `/projects/identityhub`, with problem, solution, architecture and technical decisions
+- **Project case studies** — [IdentityHub](https://github.com/Pedrolustosa/IdentityHub) at `/projects/identityhub`, [PunchClock](https://github.com/Pedrolustosa/PunchClock) at `/projects/punchclock` and [VoxSenseAI](https://github.com/Pedrolustosa/VoxSenseAI) at `/projects/voxsenseai`, with problem, solution, architecture and technical decisions
 - **Static prerendering** — `outputMode: "static"` with client hydration and event replay
 - **Portuguese / English** — language toggle persisted in `localStorage`, defaulting to the browser language
 - **Light / dark theme** — persisted preference, following the system setting on the first visit
@@ -111,7 +111,7 @@ scripts/          # sitemap generator
 
 - **Projects** — `src/app/core/data/projects.data.ts`. Each entry has a `slug`, and its case study page is prerendered and added to the sitemap automatically.
 - **Certifications** — `src/app/core/data/certifications.data.ts`, with images in `public/certifications/`.
-- **Resume** — `public/Curriculo_Pedro_Lustosa.pdf` (PT) and `public/Resume_Pedro_Lustosa.pdf` (EN), chosen by the active language.
+- **Resume** — `public/Curriculo_Pedro_Lustosa.pdf` (PT) and `public/Pedro_Lustosa_Resume.pdf` (EN), chosen by the active language.
 - **Site URL** — `SITE_ORIGIN` in `src/app/core/site.ts`, also used by the sitemap generator. Keep `src/index.html` and `public/robots.txt` in sync.
 
 ## Continuous integration

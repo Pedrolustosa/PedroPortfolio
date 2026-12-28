@@ -14,7 +14,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
   {
     title: sameInEveryLocale('Microsoft Certified: Azure Fundamentals (AZ-900)'),
     issuer: 'Microsoft',
-    image: '/certifications/microsoft-azure-fundamentals.png',
+    image: '/certifications/microsoft-azure-fundamentals.jpg',
     date: localized('26 de junho de 2022', 'June 26, 2022'),
     credentialId: 'I326-6838',
   },
@@ -28,7 +28,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
   {
     title: sameInEveryLocale('Microsoft Certified: Azure Data Fundamentals (DP-900)'),
     issuer: 'Microsoft',
-    image: '/certifications/microsoft-azure-data-fundamentals.png',
+    image: '/certifications/microsoft-azure-data-fundamentals.jpg',
     date: localized('01 de maio de 2022', 'May 1, 2022'),
     credentialId: 'I248-6726',
   },
@@ -70,7 +70,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
   {
     title: sameInEveryLocale('MTA: Introduction to Programming Using HTML and CSS'),
     issuer: 'Microsoft',
-    image: '/certifications/mta-html-css.png',
+    image: '/certifications/mta-html-css.jpg',
     date: localized('11 de setembro de 2021', 'September 11, 2021'),
     credentialId: 'H963-1258',
   },

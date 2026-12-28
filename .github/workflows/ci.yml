@@ -41,3 +41,6 @@ jobs:
 
       - name: Build (prerender)
         run: npm run build
+
+      - name: CSP hashes
+        run: npm run csp:check

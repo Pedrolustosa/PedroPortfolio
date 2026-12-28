@@ -50,6 +50,24 @@ describe('SeoService', () => {
     expect(metaContent('property="og:locale"')).toBe('en_US');
   });
 
+  it('asks search engines to skip pages marked as not indexable', () => {
+    TestBed.tick();
+    expect(metaContent('name="robots"')).toBe('index, follow');
+
+    seo.describePage({
+      title: '404',
+      description: localized('Não encontrada', 'Not found'),
+      socialDescription: localized('Não encontrada', 'Not found'),
+      isIndexable: false,
+    });
+    TestBed.tick();
+    expect(metaContent('name="robots"')).toBe('noindex');
+
+    seo.resetPage();
+    TestBed.tick();
+    expect(metaContent('name="robots"')).toBe('index, follow');
+  });
+
   it('points og:url at the site origin', () => {
     TestBed.tick();
 

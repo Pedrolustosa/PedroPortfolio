@@ -6,6 +6,7 @@ export interface PageSeo {
   title: string;
   description: LocalizedString;
   socialDescription: LocalizedString;
+  isIndexable?: boolean;
 }
 
 export const DEFAULT_PAGE_SEO: PageSeo = {

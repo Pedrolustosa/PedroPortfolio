@@ -4,7 +4,14 @@ import {
   runInInjectionContext,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Route, Router, UrlSegment, UrlTree, provideRouter } from '@angular/router';
+import {
+  PartialMatchRouteSnapshot,
+  Route,
+  Router,
+  UrlSegment,
+  UrlTree,
+  provideRouter,
+} from '@angular/router';
 
 import { PROJECTS } from '@core/data/projects.data';
 import { projectExists } from './project-exists.guard';
@@ -18,7 +25,11 @@ describe('projectExists', () => {
 
   const matchSlug = (slug: string) =>
     runInInjectionContext(TestBed.inject(EnvironmentInjector), () =>
-      projectExists({} as Route, [new UrlSegment('projects', {}), new UrlSegment(slug, {})]),
+      projectExists(
+        {} as Route,
+        [new UrlSegment('projects', {}), new UrlSegment(slug, {})],
+        {} as PartialMatchRouteSnapshot,
+      ),
     );
 
   it('matches a known project slug', () => {

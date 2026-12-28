@@ -81,7 +81,8 @@ export class Carousel implements CarouselSlideHost {
   private readonly isDocumentHidden = signal(false);
   private resizeObserver?: ResizeObserver;
 
-  protected readonly isPausedByInteraction = signal(false);
+  protected readonly isHovered = signal(false);
+  protected readonly hasKeyboardFocus = signal(false);
   protected readonly isStoppedByUser = signal(false);
 
   readonly isVertical = computed(() => this.orientation() === 'vertical');
@@ -123,7 +124,8 @@ export class Carousel implements CarouselSlideHost {
   private readonly shouldAutoplay = computed(
     () =>
       this.canAutoplay() &&
-      !this.isPausedByInteraction() &&
+      !this.isHovered() &&
+      !this.hasKeyboardFocus() &&
       !this.isStoppedByUser() &&
       !this.isDocumentHidden(),
   );
@@ -184,12 +186,8 @@ export class Carousel implements CarouselSlideHost {
     this.isDocumentHidden.set(this.document.hidden);
   }
 
-  protected pauseForInteraction(): void {
-    this.isPausedByInteraction.set(true);
-  }
-
-  protected resumeAfterInteraction(): void {
-    this.isPausedByInteraction.set(false);
+  protected trackKeyboardFocus(event: FocusEvent): void {
+    this.hasKeyboardFocus.set((event.target as HTMLElement).matches(':focus-visible'));
   }
 
   protected toggleAutoplay(): void {

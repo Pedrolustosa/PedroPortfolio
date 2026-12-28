@@ -2,10 +2,12 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   PLATFORM_ID,
   afterNextRender,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -39,6 +41,7 @@ const PROJECTS_SECTION_ID = 'projects';
   styleUrl: './navbar.css',
   host: {
     '(window:scroll)': 'updateActiveSectionOnScroll()',
+    '(document:keydown.escape)': 'dismissMenu()',
   },
 })
 export class Navbar {
@@ -59,6 +62,7 @@ export class Navbar {
   protected readonly themeService = inject(ThemeService);
   protected readonly language = inject(LanguageService);
 
+  private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -83,6 +87,15 @@ export class Navbar {
 
   protected closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  protected dismissMenu(): void {
+    if (!this.isMenuOpen()) {
+      return;
+    }
+
+    this.closeMenu();
+    this.menuToggle().nativeElement.focus();
   }
 
   private highlightSectionFor(path: string): void {

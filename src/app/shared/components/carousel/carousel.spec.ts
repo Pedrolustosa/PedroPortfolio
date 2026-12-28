@@ -29,6 +29,24 @@ interface ProtectedCarouselApi {
   goTo(index: number): void;
 }
 
+const AUTOPLAY_INTERVAL_MS = 1000;
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Carousel, CarouselSlideDirective],
+  template: `
+    <app-carousel [intervalMs]="intervalMs" [slidesPerView]="{ mobile: 1, tablet: 1, desktop: 1 }">
+      @for (item of items; track item) {
+        <article appCarouselSlide>{{ item }}</article>
+      }
+    </app-carousel>
+  `,
+})
+class AutoplayHost {
+  readonly items = [1, 2, 3];
+  readonly intervalMs = AUTOPLAY_INTERVAL_MS;
+}
+
 describe('Carousel', () => {
   let fixture: ComponentFixture<Host>;
   let carousel: ProtectedCarouselApi;
@@ -71,5 +89,82 @@ describe('Carousel', () => {
     fixture.detectChanges();
     const dots = fixture.nativeElement.querySelectorAll('.carousel__dot');
     expect(dots.length).toBe(4);
+  });
+});
+
+describe('Carousel autoplay', () => {
+  let fixture: ComponentFixture<AutoplayHost>;
+  let carousel: ProtectedCarouselApi;
+  let region: HTMLElement;
+  let nextButton: HTMLButtonElement;
+
+  const passOneInterval = () => {
+    fixture.detectChanges();
+    jasmine.clock().tick(AUTOPLAY_INTERVAL_MS);
+  };
+
+  const stubFocusVisible = (isVisible: boolean) =>
+    spyOn(nextButton, 'matches').withArgs(':focus-visible').and.returnValue(isVisible);
+
+  const focusNextButton = () =>
+    nextButton.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+
+  const blurNextButton = () =>
+    nextButton.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+
+  const enterWithMouse = () => region.dispatchEvent(new MouseEvent('mouseenter'));
+
+  const leaveWithMouse = () => region.dispatchEvent(new MouseEvent('mouseleave'));
+
+  beforeEach(async () => {
+    spyOn(window, 'matchMedia').and.returnValue({ matches: false } as MediaQueryList);
+
+    await TestBed.configureTestingModule({
+      imports: [AutoplayHost],
+      providers: [provideZonelessChangeDetection()],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AutoplayHost);
+    await fixture.whenStable();
+
+    carousel = fixture.debugElement.query((el) => el.componentInstance instanceof Carousel)
+      .componentInstance as unknown as ProtectedCarouselApi;
+    region = fixture.nativeElement.querySelector('.carousel');
+    nextButton = fixture.nativeElement.querySelector('.carousel__nav--next');
+
+    enterWithMouse();
+    fixture.detectChanges();
+    jasmine.clock().install();
+  });
+
+  afterEach(() => jasmine.clock().uninstall());
+
+  it('pauses while hovered and resumes when the mouse leaves', () => {
+    passOneInterval();
+    expect(carousel.activeIndex()).toBe(0);
+
+    leaveWithMouse();
+    passOneInterval();
+    expect(carousel.activeIndex()).toBe(1);
+  });
+
+  it('stays paused when the mouse leaves while keyboard focus is inside', () => {
+    stubFocusVisible(true);
+    focusNextButton();
+    leaveWithMouse();
+    passOneInterval();
+    expect(carousel.activeIndex()).toBe(0);
+
+    blurNextButton();
+    passOneInterval();
+    expect(carousel.activeIndex()).toBe(1);
+  });
+
+  it('resumes after a mouse click leaves focus on a control', () => {
+    stubFocusVisible(false);
+    focusNextButton();
+    leaveWithMouse();
+    passOneInterval();
+    expect(carousel.activeIndex()).toBe(1);
   });
 });

@@ -27,17 +27,17 @@ describe('carousel layout', () => {
   it('builds size styles for each orientation', () => {
     expect(slideSizeStyles(0, false)).toBeNull();
     expect(slideSizeStyles(320, false)).toEqual(
-      jasmine.objectContaining({ flex: '0 0 320px', width: '320px' }),
+      expect.objectContaining({ flex: '0 0 320px', width: '320px' }),
     );
     expect(slideSizeStyles(200, true)).toEqual(
-      jasmine.objectContaining({ height: '200px', width: '100%' }),
+      expect.objectContaining({ height: '200px', width: '100%' }),
     );
   });
 
   it('detects slides outside the visible window', () => {
-    expect(isOutsideVisibleRange(0, 1, 2)).toBeTrue();
-    expect(isOutsideVisibleRange(1, 1, 2)).toBeFalse();
-    expect(isOutsideVisibleRange(2, 1, 2)).toBeFalse();
-    expect(isOutsideVisibleRange(3, 1, 2)).toBeTrue();
+    expect(isOutsideVisibleRange(0, 1, 2)).toBe(true);
+    expect(isOutsideVisibleRange(1, 1, 2)).toBe(false);
+    expect(isOutsideVisibleRange(2, 1, 2)).toBe(false);
+    expect(isOutsideVisibleRange(3, 1, 2)).toBe(true);
   });
 });

@@ -100,11 +100,13 @@ describe('Carousel autoplay', () => {
 
   const passOneInterval = () => {
     fixture.detectChanges();
-    jasmine.clock().tick(AUTOPLAY_INTERVAL_MS);
+    vi.advanceTimersByTime(AUTOPLAY_INTERVAL_MS);
   };
 
   const stubFocusVisible = (isVisible: boolean) =>
-    spyOn(nextButton, 'matches').withArgs(':focus-visible').and.returnValue(isVisible);
+    vi
+      .spyOn(nextButton, 'matches')
+      .mockImplementation((selector: string) => selector === ':focus-visible' && isVisible);
 
   const focusNextButton = () =>
     nextButton.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
@@ -117,7 +119,7 @@ describe('Carousel autoplay', () => {
   const leaveWithMouse = () => region.dispatchEvent(new MouseEvent('mouseleave'));
 
   beforeEach(async () => {
-    spyOn(window, 'matchMedia').and.returnValue({ matches: false } as MediaQueryList);
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList);
 
     await TestBed.configureTestingModule({
       imports: [AutoplayHost],
@@ -134,10 +136,10 @@ describe('Carousel autoplay', () => {
 
     enterWithMouse();
     fixture.detectChanges();
-    jasmine.clock().install();
+    vi.useFakeTimers();
   });
 
-  afterEach(() => jasmine.clock().uninstall());
+  afterEach(() => vi.useRealTimers());
 
   it('pauses while hovered and resumes when the mouse leaves', () => {
     passOneInterval();

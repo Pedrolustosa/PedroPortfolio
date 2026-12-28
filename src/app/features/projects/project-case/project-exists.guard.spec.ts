@@ -14,10 +14,10 @@ describe('projectExists', () => {
   it('matches a known project slug', () => {
     const [project] = PROJECTS;
 
-    expect(matchSlug(project!.slug)).toBeTrue();
+    expect(matchSlug(project!.slug)).toBe(true);
   });
 
   it('does not match unknown slugs', () => {
-    expect(matchSlug('does-not-exist')).toBeFalse();
+    expect(matchSlug('does-not-exist')).toBe(false);
   });
 });

@@ -27,9 +27,9 @@ describe('CertificationsSection', () => {
 
   it('shows only Microsoft certifications', () => {
     expect(slides().length).toBe(CERTIFICATIONS.length);
-    expect(
-      CERTIFICATIONS.every((certification) => certification.issuer === 'Microsoft'),
-    ).toBeTrue();
+    expect(CERTIFICATIONS.every((certification) => certification.issuer === 'Microsoft')).toBe(
+      true,
+    );
     expect(host.querySelector('button[aria-pressed]')).toBeNull();
   });
 

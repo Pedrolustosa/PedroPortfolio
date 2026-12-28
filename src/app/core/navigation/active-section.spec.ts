@@ -16,7 +16,7 @@ describe('ActiveSection', () => {
   const addSection = (id: string, topPx: number) => {
     const section = document.createElement('section');
     section.id = id;
-    spyOn(section, 'getBoundingClientRect').and.returnValue({ top: topPx } as DOMRect);
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({ top: topPx } as DOMRect);
     page.append(section);
   };
 

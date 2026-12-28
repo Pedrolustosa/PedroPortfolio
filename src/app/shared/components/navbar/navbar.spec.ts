@@ -23,7 +23,7 @@ describe('Navbar mobile menu', () => {
     fixture = TestBed.createComponent(Navbar);
     fixture.detectChanges();
     menuToggle = fixture.nativeElement.querySelector('.menu-toggle');
-    spyOn(menuToggle, 'focus');
+    vi.spyOn(menuToggle, 'focus').mockReturnValue(undefined);
   });
 
   it('closes on Escape and returns focus to the toggle button', () => {

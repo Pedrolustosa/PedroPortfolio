@@ -17,8 +17,7 @@ Personal portfolio of a Software Engineer focused on full stack development, sof
 
 ![ESLint](https://img.shields.io/badge/ESLint-4B3263?style=for-the-badge&logo=eslint&logoColor=white)
 ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black)
-![Jasmine](https://img.shields.io/badge/Jasmine-8A4182?style=for-the-badge&logo=jasmine&logoColor=white)
-![Karma](https://img.shields.io/badge/Karma-56C5A0?style=for-the-badge&logo=karma&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2671E5?style=for-the-badge&logo=githubactions&logoColor=white)
 
 </div>
@@ -46,7 +45,7 @@ A single-page Angular application with a dedicated, prerendered page for each pr
 | Framework | Angular 22 — standalone components, signals, zoneless change detection |
 | Styling   | Tailwind CSS 4                                                         |
 | Language  | TypeScript 6.0 with `strict` and `noUncheckedIndexedAccess`            |
-| Quality   | angular-eslint, Prettier, Karma + Jasmine                              |
+| Quality   | angular-eslint, Prettier, Vitest in a real browser                     |
 | Delivery  | GitHub Actions, Vercel, Vercel Analytics and Speed Insights            |
 
 ## Getting started
@@ -76,7 +75,7 @@ Open `http://localhost:4200/`.
 | `npm run format`       | Formats the project with Prettier                                |
 | `npm run format:check` | Checks formatting without writing                                |
 
-Karma needs a Chromium browser. Without Chrome installed, point it at Edge:
+Tests run in a Chromium browser. Point `CHROME_BIN` at the installed Chrome or Edge:
 
 ```bash
 CHROME_BIN="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run test:ci

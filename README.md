@@ -9,7 +9,7 @@ Personal portfolio of a Software Engineer focused on full stack development, sof
 [![Live site](https://img.shields.io/badge/Live-pedrolustosa.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://pedrolustosa.vercel.app)
 [![CI](https://img.shields.io/github/actions/workflow/status/Pedrolustosa/pedro-portfolio/ci.yml?branch=master&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Pedrolustosa/pedro-portfolio/actions/workflows/ci.yml)
 
-![Angular](https://img.shields.io/badge/Angular_20-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular_22-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)
@@ -43,15 +43,15 @@ A single-page Angular application with a dedicated, prerendered page for each pr
 
 | Area      | Tools                                                                  |
 | --------- | ---------------------------------------------------------------------- |
-| Framework | Angular 20 — standalone components, signals, zoneless change detection |
+| Framework | Angular 22 — standalone components, signals, zoneless change detection |
 | Styling   | Tailwind CSS 4                                                         |
-| Language  | TypeScript 5.9 with `strict` and `noUncheckedIndexedAccess`            |
+| Language  | TypeScript 6.0 with `strict` and `noUncheckedIndexedAccess`            |
 | Quality   | angular-eslint, Prettier, Karma + Jasmine                              |
 | Delivery  | GitHub Actions, Vercel, Vercel Analytics and Speed Insights            |
 
 ## Getting started
 
-Requires Node.js 20.19+ (CI uses Node 24).
+Requires Node.js 22.22.3+, 24.15+ or 26+ (CI uses Node 24).
 
 ```bash
 git clone https://github.com/Pedrolustosa/pedro-portfolio.git

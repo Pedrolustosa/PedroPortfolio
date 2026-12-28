@@ -1,0 +1,39 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      angular:
+        applies-to: version-updates
+        patterns:
+          - '@angular/*'
+          - angular-eslint
+          - typescript
+          - typescript-eslint
+      angular-security:
+        applies-to: security-updates
+        patterns:
+          - '@angular/*'
+          - angular-eslint
+          - typescript
+          - typescript-eslint
+      eslint:
+        applies-to: version-updates
+        patterns:
+          - eslint
+          - '@eslint/js'
+    ignore:
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: angular-eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

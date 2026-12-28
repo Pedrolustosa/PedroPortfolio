@@ -52,6 +52,10 @@ export class SeoService {
     const description = resolveLocale(page.description, locale);
     const socialDescription = resolveLocale(page.socialDescription, locale);
 
+    this.meta.updateTag({
+      name: 'robots',
+      content: page.isIndexable === false ? 'noindex' : 'index, follow',
+    });
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: page.title });
     this.meta.updateTag({ property: 'og:description', content: socialDescription });

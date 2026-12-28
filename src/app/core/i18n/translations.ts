@@ -229,6 +229,14 @@ export const TRANSLATIONS = {
     en: 'I am open to conversations about projects, opportunities, and ideas related to technology and software engineering.',
   },
 
+  'notFound.title': { pt: 'Página não encontrada', en: 'Page not found' },
+  'notFound.description': {
+    pt: 'O endereço que você abriu não existe ou foi movido.',
+    en: 'The address you opened does not exist or has moved.',
+  },
+  'notFound.home': { pt: 'Voltar para o início', en: 'Back to home' },
+  'notFound.projects': { pt: 'Ver projetos', en: 'View projects' },
+
   'meta.description': {
     pt: 'Pedro Lustosa — Software Engineer especializado em desenvolvimento full stack, arquitetura de software, cloud e aplicações escaláveis.',
     en: 'Pedro Lustosa — Software Engineer specialized in full-stack development, software architecture, cloud, and scalable applications.',

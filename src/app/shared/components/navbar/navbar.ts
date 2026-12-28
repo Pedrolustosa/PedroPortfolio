@@ -33,6 +33,10 @@ const FIRST_SECTION_ID = 'home';
 
 const PROJECTS_SECTION_ID = 'projects';
 
+const PROJECT_PATH_PREFIX = '/projects/';
+
+const NO_SECTION_ID = '';
+
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-navbar',
@@ -100,7 +104,9 @@ export class Navbar {
 
   private highlightSectionFor(path: string): void {
     if (path !== HOME_PATH) {
-      this.activeSection.set(PROJECTS_SECTION_ID);
+      this.activeSection.set(
+        path.startsWith(PROJECT_PATH_PREFIX) ? PROJECTS_SECTION_ID : NO_SECTION_ID,
+      );
       return;
     }
 
@@ -115,6 +121,10 @@ export class Navbar {
     }
 
     const sections = Array.from(this.document.querySelectorAll<HTMLElement>('section[id]'));
+    if (sections.length === 0) {
+      return;
+    }
+
     const passedSections = sections.filter(
       (section) => section.getBoundingClientRect().top <= ACTIVE_SECTION_THRESHOLD_PX,
     );

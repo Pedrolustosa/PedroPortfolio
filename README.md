@@ -68,6 +68,8 @@ Open `http://localhost:4200/`.
 | ---------------------- | -------------------------------------------------------------------- |
 | `npm start`            | Development server with live reload                                  |
 | `npm run build`        | Regenerates the sitemap and builds the prerendered site into `dist/` |
+| `npm run csp:sync`     | Updates the inline script hashes in `vercel.json` after a build      |
+| `npm run csp:check`    | Fails when those hashes are outdated                                 |
 | `npm test`             | Unit tests in watch mode                                             |
 | `npm run test:ci`      | Unit tests once, in a headless browser                               |
 | `npm run lint`         | angular-eslint for TypeScript, templates and accessibility rules     |
@@ -96,6 +98,7 @@ src/app/
     site.ts       # site origin and page titles
   features/
     home/         # home page sections
+    not-found/    # 404 page
     projects/     # case study page and route guard
   shared/
     components/   # navbar, footer, carousel, back to top
@@ -104,7 +107,7 @@ src/app/
     pipes/        # translate and localize pipes
 
 public/           # icons, images, resumes, robots.txt and sitemap.xml
-scripts/          # sitemap generator
+scripts/          # sitemap, 404 page and CSP hashes
 ```
 
 ## Editing content

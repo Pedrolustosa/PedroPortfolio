@@ -4,10 +4,10 @@
   role="region"
   [attr.aria-label]="resolvedAriaLabel()"
   [attr.aria-roledescription]="'carousel'"
-  (mouseenter)="pauseForInteraction()"
-  (mouseleave)="resumeAfterInteraction()"
-  (focusin)="pauseForInteraction()"
-  (focusout)="resumeAfterInteraction()"
+  (mouseenter)="isHovered.set(true)"
+  (mouseleave)="isHovered.set(false)"
+  (focusin)="trackKeyboardFocus($event)"
+  (focusout)="hasKeyboardFocus.set(false)"
 >
   <div class="carousel__shell">
     @if (showControls()) {

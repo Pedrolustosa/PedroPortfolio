@@ -4,6 +4,8 @@
 /out-tsc
 /tmp
 /coverage
+/.vitest
+__screenshots__
 /.angular/cache
 *.tsbuildinfo
 .eslintcache

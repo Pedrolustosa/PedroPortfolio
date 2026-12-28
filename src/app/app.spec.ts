@@ -31,18 +31,18 @@ describe('App', () => {
 
   it('routes section links through the Router outside the home page', async () => {
     await router.navigateByUrl('/projects/identityhub');
-    const navigate = spyOn(router, 'navigate').and.resolveTo(true);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
     link.dispatchEvent(event);
 
-    expect(event.defaultPrevented).toBeTrue();
+    expect(event.defaultPrevented).toBe(true);
     expect(navigate).toHaveBeenCalledWith(['/'], { fragment: 'about' });
   });
 
   it('leaves native anchor behaviour alone on the home page', async () => {
     await router.navigateByUrl('/');
-    const navigate = spyOn(router, 'navigate');
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     clickWithoutLeavingTestPage(link);
 

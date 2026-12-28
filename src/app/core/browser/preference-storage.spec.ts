@@ -30,7 +30,7 @@ describe('PreferenceStorage', () => {
   it('writes values and reports success', () => {
     const preferences = createPreferences(localStorage);
 
-    expect(preferences.write('key', 'dark')).toBeTrue();
+    expect(preferences.write('key', 'dark')).toBe(true);
     expect(localStorage.getItem('key')).toBe('dark');
   });
 
@@ -38,16 +38,21 @@ describe('PreferenceStorage', () => {
     const preferences = createPreferences(null);
 
     expect(preferences.read('key', ALLOWED)).toBeNull();
-    expect(preferences.write('key', 'dark')).toBeFalse();
+    expect(preferences.write('key', 'dark')).toBe(false);
   });
 
   it('swallows storage failures', () => {
-    const failingStorage = jasmine.createSpyObj<Storage>('Storage', ['getItem', 'setItem']);
-    failingStorage.getItem.and.throwError('SecurityError');
-    failingStorage.setItem.and.throwError('QuotaExceededError');
-    const preferences = createPreferences(failingStorage);
+    const failingStorage: Pick<Storage, 'getItem' | 'setItem'> = {
+      getItem: () => {
+        throw new Error('SecurityError');
+      },
+      setItem: () => {
+        throw new Error('QuotaExceededError');
+      },
+    };
+    const preferences = createPreferences(failingStorage as Storage);
 
     expect(preferences.read('key', ALLOWED)).toBeNull();
-    expect(preferences.write('key', 'dark')).toBeFalse();
+    expect(preferences.write('key', 'dark')).toBe(false);
   });
 });

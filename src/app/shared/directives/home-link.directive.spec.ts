@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -13,7 +14,7 @@ class Host {}
 
 describe('HomeLinkDirective', () => {
   let fixture: ComponentFixture<Host>;
-  let homeNavigation: jasmine.SpyObj<HomeNavigation>;
+  let homeNavigation: { navigateToHomeTop: Mock };
   let wasDefaultPrevented: boolean;
 
   const recordAndCancelClick = (event: Event) => {
@@ -27,7 +28,9 @@ describe('HomeLinkDirective', () => {
       .dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...modifiers }));
 
   beforeEach(() => {
-    homeNavigation = jasmine.createSpyObj<HomeNavigation>('HomeNavigation', ['navigateToHomeTop']);
+    homeNavigation = {
+      navigateToHomeTop: vi.fn(),
+    };
 
     TestBed.configureTestingModule({
       providers: [
@@ -45,7 +48,7 @@ describe('HomeLinkDirective', () => {
     clickLink();
 
     expect(homeNavigation.navigateToHomeTop).toHaveBeenCalledTimes(1);
-    expect(wasDefaultPrevented).toBeTrue();
+    expect(wasDefaultPrevented).toBe(true);
   });
 
   for (const modifier of ['ctrlKey', 'metaKey', 'shiftKey', 'altKey'] as const) {
@@ -53,7 +56,7 @@ describe('HomeLinkDirective', () => {
       clickLink({ [modifier]: true });
 
       expect(homeNavigation.navigateToHomeTop).not.toHaveBeenCalled();
-      expect(wasDefaultPrevented).toBeFalse();
+      expect(wasDefaultPrevented).toBe(false);
     });
   }
 });

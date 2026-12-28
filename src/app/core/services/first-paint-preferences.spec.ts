@@ -71,8 +71,8 @@ describe('first paint preferences', () => {
   for (const prefersLight of [true, false]) {
     for (const language of ['pt-BR', 'en-US', 'fr-FR']) {
       it(`match the services for system light=${prefersLight} and language ${language}`, () => {
-        spyOn(window, 'matchMedia').and.returnValue({ matches: prefersLight } as MediaQueryList);
-        spyOnProperty(navigator, 'language').and.returnValue(language);
+        vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: prefersLight } as MediaQueryList);
+        vi.spyOn(navigator, 'language', 'get').mockReturnValue(language);
 
         const firstPaint = stateAfterFirstPaintScript();
 

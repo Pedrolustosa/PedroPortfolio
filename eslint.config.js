@@ -1,8 +1,12 @@
-const eslint = require('@eslint/js');
-const tseslint = require('typescript-eslint');
-const angular = require('angular-eslint');
+import eslint from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import angular from 'angular-eslint';
 
-module.exports = tseslint.config(
+const forbidImports = (regex, message) => ({
+  'no-restricted-imports': ['error', { patterns: [{ regex, message }] }],
+});
+
+export default tseslint.config(
   {
     files: ['**/*.ts'],
     extends: [
@@ -31,6 +35,20 @@ module.exports = tseslint.config(
       ],
       '@angular-eslint/prefer-on-push-component-change-detection': 'error',
     },
+  },
+  {
+    files: ['src/app/core/**/*.ts'],
+    rules: forbidImports(
+      '^@shared/|/(shared|features)/',
+      'core must not depend on shared or features.',
+    ),
+  },
+  {
+    files: ['src/app/shared/**/*.ts'],
+    rules: forbidImports(
+      '/features/|^\\.\\./\\.\\./',
+      'shared must not depend on features, and imports across folders use @core or @shared.',
+    ),
   },
   {
     files: ['**/*.html'],

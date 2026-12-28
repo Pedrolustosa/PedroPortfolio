@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { CLOCK } from '@core/browser/clock';
-import { HomeLinkDirective } from '../../directives/home-link.directive';
-import { Icon } from '../../icon/icon';
-import { TranslatePipe } from '../../pipes/translate.pipe';
+import { HomeLinkDirective } from '@shared/directives/home-link.directive';
+import { Icon } from '@shared/icon/icon';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,

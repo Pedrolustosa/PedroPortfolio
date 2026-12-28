@@ -13,7 +13,7 @@ export const routes: Routes = [
   {
     path: '',
     title: SITE_TITLE,
-    loadComponent: () => import('./features/home/home').then((m) => m.Home),
+    loadComponent: () => import('./features/home/home').then((m) => m.HomePage),
   },
   {
     path: 'projects/:slug',

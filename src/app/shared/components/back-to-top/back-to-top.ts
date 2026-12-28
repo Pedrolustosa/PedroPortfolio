@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 
 import { throttleToAnimationFrame } from '@core/browser/animation-frame-throttle';
 import { HomeNavigation } from '@core/navigation/home-navigation';
-import { Icon } from '../../icon/icon';
-import { TranslatePipe } from '../../pipes/translate.pipe';
+import { Icon } from '@shared/icon/icon';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 const VISIBLE_AFTER_SCROLL_PX = 600;
 

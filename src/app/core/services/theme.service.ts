@@ -22,7 +22,9 @@ export class ThemeService {
   private readonly preferences = inject(PreferenceStorage);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  readonly theme = signal<ThemeMode>(this.storedOrSystemTheme());
+  private readonly activeTheme = signal<ThemeMode>(this.storedOrSystemTheme());
+
+  readonly theme = this.activeTheme.asReadonly();
 
   applyStoredTheme(): void {
     this.applyToDocument(this.theme());
@@ -33,7 +35,7 @@ export class ThemeService {
   }
 
   setTheme(theme: ThemeMode): void {
-    this.theme.set(theme);
+    this.activeTheme.set(theme);
     this.applyToDocument(theme);
     this.preferences.write(STORAGE_KEY, theme);
   }
@@ -57,6 +59,9 @@ export class ThemeService {
       return DEFAULT_THEME;
     }
 
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    const prefersLight = this.document.defaultView?.matchMedia(
+      '(prefers-color-scheme: light)',
+    ).matches;
+    return prefersLight ? 'light' : DEFAULT_THEME;
   }
 }

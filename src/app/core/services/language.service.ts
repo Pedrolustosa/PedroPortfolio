@@ -20,7 +20,9 @@ export class LanguageService {
   private readonly preferences = inject(PreferenceStorage);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  readonly locale = signal<Locale>(this.storedOrBrowserLocale());
+  private readonly activeLocale = signal<Locale>(this.storedOrBrowserLocale());
+
+  readonly locale = this.activeLocale.asReadonly();
 
   applyStoredLocale(): void {
     this.applyToDocument(this.locale());
@@ -31,7 +33,7 @@ export class LanguageService {
   }
 
   setLocale(locale: Locale): void {
-    this.locale.set(locale);
+    this.activeLocale.set(locale);
     this.applyToDocument(locale);
     this.preferences.write(STORAGE_KEY, locale);
   }
@@ -57,6 +59,7 @@ export class LanguageService {
       return DEFAULT_LOCALE;
     }
 
-    return navigator.language.toLowerCase().startsWith('en') ? 'en' : DEFAULT_LOCALE;
+    const browserLanguage = this.document.defaultView?.navigator.language.toLowerCase();
+    return browserLanguage?.startsWith('en') ? 'en' : DEFAULT_LOCALE;
   }
 }

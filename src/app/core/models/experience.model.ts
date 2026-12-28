@@ -6,5 +6,5 @@ export interface Experience {
   start: LocalizedString;
   end: LocalizedString;
   description: LocalizedString;
-  technologies: string[];
+  technologies: readonly string[];
 }

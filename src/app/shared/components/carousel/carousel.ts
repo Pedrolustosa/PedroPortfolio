@@ -17,9 +17,10 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { prefersReducedMotion } from '@core/browser/motion';
 import { LanguageService } from '@core/services/language.service';
-import { Icon } from '../../icon/icon';
-import { TranslatePipe } from '../../pipes/translate.pipe';
+import { Icon } from '@shared/icon/icon';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import {
   SlidesPerView,
   ViewportSize,
@@ -34,8 +35,6 @@ import {
 } from './carousel-slide.directive';
 
 export type CarouselOrientation = 'horizontal' | 'vertical';
-
-export type AutoplayDirection = 'next' | 'previous';
 
 const DEFAULT_SLIDES_PER_VIEW: SlidesPerView = { mobile: 1, tablet: 2, desktop: 3 };
 
@@ -61,7 +60,6 @@ export class Carousel implements CarouselSlideHost {
   readonly durationMs = input(900);
   readonly ariaLabel = input('');
   readonly orientation = input<CarouselOrientation>('horizontal');
-  readonly autoplayDirection = input<AutoplayDirection>('next');
   readonly slidesPerView = input<SlidesPerView>(DEFAULT_SLIDES_PER_VIEW);
   readonly gapPx = input(16);
 
@@ -72,7 +70,7 @@ export class Carousel implements CarouselSlideHost {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly prefersReducedMotion =
-    this.isBrowser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.isBrowser && prefersReducedMotion(this.document.defaultView);
 
   private readonly viewportSize = signal<ViewportSize>(
     { width: 0, height: 0 },
@@ -165,7 +163,7 @@ export class Carousel implements CarouselSlideHost {
       }
 
       this.activeIndex();
-      const timer = setInterval(() => this.advanceAutomatically(), this.intervalMs());
+      const timer = setInterval(() => this.next(), this.intervalMs());
       onCleanup(() => clearInterval(timer));
     });
   }
@@ -204,14 +202,6 @@ export class Carousel implements CarouselSlideHost {
 
   protected goTo(index: number): void {
     this.activeIndex.set(Math.min(Math.max(0, index), this.maxIndex()));
-  }
-
-  private advanceAutomatically(): void {
-    if (this.autoplayDirection() === 'previous') {
-      this.previous();
-    } else {
-      this.next();
-    }
   }
 
   private observeViewportSize(): void {

@@ -7,7 +7,7 @@ const site = `${root}dist/pedro-portfolio/browser/`;
 const configPath = `${root}vercel.json`;
 const isCheckOnly = process.argv.includes('--check');
 
-const SCRIPT_TAG = /<script([^>]*)>([\s\S]*?)<\/script>/g;
+const SCRIPT_TAG = /<script([^>]*)>([\s\S]*?)<\/script>/gi;
 const isExecutableInline = (attributes) => !/\bsrc=|application\/(ld\+)?json/.test(attributes);
 const hashOf = (code) =>
   `'sha256-${createHash('sha256').update(code.replaceAll('\r\n', '\n')).digest('base64')}'`;

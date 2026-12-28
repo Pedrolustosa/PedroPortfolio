@@ -64,17 +64,17 @@ Open `http://localhost:4200/`.
 
 ## Scripts
 
-| Command                | Description                                                          |
-| ---------------------- | -------------------------------------------------------------------- |
-| `npm start`            | Development server with live reload                                  |
-| `npm run build`        | Regenerates the sitemap and builds the prerendered site into `dist/` |
-| `npm run csp:sync`     | Updates the inline script hashes in `vercel.json` after a build      |
-| `npm run csp:check`    | Fails when those hashes are outdated                                 |
-| `npm test`             | Unit tests in watch mode                                             |
-| `npm run test:ci`      | Unit tests once, in a headless browser                               |
-| `npm run lint`         | angular-eslint for TypeScript, templates and accessibility rules     |
-| `npm run format`       | Formats the project with Prettier                                    |
-| `npm run format:check` | Checks formatting without writing                                    |
+| Command                | Description                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| `npm start`            | Development server with live reload                              |
+| `npm run build`        | Builds the prerendered site, 404 page and sitemap into `dist/`   |
+| `npm run csp:sync`     | Updates the inline script hashes in `vercel.json` after a build  |
+| `npm run csp:check`    | Fails when those hashes are outdated                             |
+| `npm test`             | Unit tests in watch mode                                         |
+| `npm run test:ci`      | Unit tests once, in a headless browser                           |
+| `npm run lint`         | angular-eslint for TypeScript, templates and accessibility rules |
+| `npm run format`       | Formats the project with Prettier                                |
+| `npm run format:check` | Checks formatting without writing                                |
 
 Karma needs a Chromium browser. Without Chrome installed, point it at Edge:
 
@@ -106,7 +106,7 @@ src/app/
     icon/         # inline SVG icons
     pipes/        # translate and localize pipes
 
-public/           # icons, images, resumes, robots.txt and sitemap.xml
+public/           # icons, images, resumes and robots.txt
 scripts/          # sitemap, 404 page and CSP hashes
 ```
 

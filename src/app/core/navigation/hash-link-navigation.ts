@@ -2,10 +2,9 @@ import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { isModifiedClick } from '../browser/modified-click';
 import { HOME_PATH } from './url-path';
 import { HomeNavigation } from './home-navigation';
-
-const PRIMARY_MOUSE_BUTTON = 0;
 
 @Injectable({ providedIn: 'root' })
 export class HashLinkNavigation {
@@ -26,7 +25,7 @@ export class HashLinkNavigation {
   }
 
   private sectionIdOutsideHomePage(event: MouseEvent): string | null {
-    if (isModifiedClick(event) || this.homeNavigation.isOnHomePage()) {
+    if (event.defaultPrevented || isModifiedClick(event) || this.homeNavigation.isOnHomePage()) {
       return null;
     }
 
@@ -42,15 +41,4 @@ export class HashLinkNavigation {
 
     this.router.navigate([HOME_PATH], { fragment: sectionId });
   }
-}
-
-function isModifiedClick(event: MouseEvent): boolean {
-  return (
-    event.defaultPrevented ||
-    event.button !== PRIMARY_MOUSE_BUTTON ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  );
 }

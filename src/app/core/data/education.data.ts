@@ -1,7 +1,7 @@
 import { localized } from '../i18n/locale';
 import { Education } from '../models/education.model';
 
-export const EDUCATION: Education[] = [
+export const EDUCATION: readonly Education[] = [
   {
     title: localized(
       'Pós-graduação em Inteligência Artificial',

@@ -1,9 +1,7 @@
 import { Directive, inject } from '@angular/core';
 
+import { isModifiedClick } from '@core/browser/modified-click';
 import { HomeNavigation } from '@core/navigation/home-navigation';
-
-const opensOutsideCurrentTab = (event: MouseEvent): boolean =>
-  event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
 
 @Directive({
   selector: 'a[appHomeLink]',
@@ -15,7 +13,7 @@ export class HomeLinkDirective {
   private readonly homeNavigation = inject(HomeNavigation);
 
   protected navigateHome(event: MouseEvent): void {
-    if (opensOutsideCurrentTab(event)) {
+    if (isModifiedClick(event)) {
       return;
     }
 

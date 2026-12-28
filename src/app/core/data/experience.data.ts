@@ -1,7 +1,7 @@
 import { localized } from '../i18n/locale';
 import { Experience } from '../models/experience.model';
 
-export const EXPERIENCES: Experience[] = [
+export const EXPERIENCES: readonly Experience[] = [
   {
     company: 'Stefanini Brasil',
     role: localized('Analista Desenvolvedor Pleno', 'Mid-Level Developer Analyst'),

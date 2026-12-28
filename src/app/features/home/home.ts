@@ -27,4 +27,4 @@ import { ContactSection } from './contact/contact';
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {}
+export class HomePage {}
